@@ -22,3 +22,6 @@ build/
 *.cf
 results.xml
 __pycache__/
+
+# Espacio de trabajo local de VS Code (rutas del equipo)
+*.code-workspace

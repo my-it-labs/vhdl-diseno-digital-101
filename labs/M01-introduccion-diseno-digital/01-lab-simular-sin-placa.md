@@ -498,7 +498,7 @@ scripts/placa.sh ejercicios/M01-01-simular-sin-placa
      0.00ns INFO     cocotb.puerta_and                  Placa virtual de 'puerta_and' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Codespaces abre la página; si no, pestaña **PORTS** → puerto **8080** («Placa virtual») → **Open in Browser**.
+Codespaces abre la página; si no, pestaña **PUERTOS** (PORTS) → puerto **8080** («Placa virtual») → **Abrir en el navegador**.
 En la página:
 
 1. En **ENTRADAS**, sube el interruptor `a`. En **SALIDAS**, `y` sigue apagado y `z` se enciende (`1 xor 0 = 1`).

@@ -179,6 +179,10 @@ En el Codespace hay dos programas que leen tu VHDL, y cada uno encuentra las ent
 Que el editor no subraye nada no significa que GHDL vaya a analizarlo, ni al revés. El que manda es
 GHDL: lo que no se ha analizado, no existe para la simulación.
 
+Así marca VHDL LS un `;` que falta, sin guardar ni analizar (pasa el ratón por el subrayado):
+
+![VHDL LS subraya el final de una línea sin punto y coma y muestra Expected ';' vhdl ls(syntax_error)](../img/M02-00-vhdl-ls-error.png)
+
 ## Tres símbolos que confunden
 
 > [!WARNING]

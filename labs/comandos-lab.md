@@ -204,7 +204,7 @@ scripts/placa.sh ejercicios/M01-01-simular-sin-placa
 ```
 
 - **Necesita:** `placa.yaml` en la carpeta y el puerto 8080 libre.
-- **Bien:** termina con `Placa virtual de 'puerta_and' en http://localhost:8080  (Ctrl+C para parar)` y Codespaces abre la página (o la ves en la pestaña **PORTS**, puerto 8080, «Placa virtual»).
+- **Bien:** termina con `Placa virtual de 'puerta_and' en http://localhost:8080  (Ctrl+C para parar)` y Codespaces abre la página (o la ves en la pestaña **PUERTOS** (PORTS), puerto 8080, «Placa virtual»).
 - **Mal:** `port is already allocated` o `Address already in use`: ya hay otra placa abierta; párala con `Ctrl+C` en su terminal.
 - **Para terminar:** `Ctrl+C`.
 

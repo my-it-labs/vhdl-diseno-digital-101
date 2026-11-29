@@ -194,6 +194,11 @@ Con `d = 9`, el display muestra el 9 con su cola y los LEDs, `0000100` (4). Con 
 el display se apaga y los LEDs marcan `1111111` (127). La placa enseña; el testbench con `assert`
 garantiza.
 
+Así se ve con el diseño original y `d = 7` (`0111`): `seg = 0001111` (15), activo bajo, y el osciloscopio
+con los valores que has ido poniendo:
+
+![Placa de bcd7 con d = 7: el display muestra un 7, seg vale 15 y el osciloscopio guarda d = 0, 4, 6, 7](../img/M03-02-placa-7.png)
+
 ## Comprueba tu entendimiento
 
 **El testbench señala la cifra**

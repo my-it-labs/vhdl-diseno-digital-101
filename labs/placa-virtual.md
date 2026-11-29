@@ -32,8 +32,11 @@ scripts/placa.sh ejercicios/M01-01-simular-sin-placa
 ```
 
 Codespaces reenvía el puerto 8080 y abre la página en otra pestaña del navegador. Si no se abre, ve a la
-pestaña **PORTS** del panel inferior de VS Code, busca el puerto **8080** («Placa virtual») y pulsa el
-icono del globo (**Open in Browser**).
+pestaña **PUERTOS** (PORTS) del panel inferior de VS Code, busca el puerto **8080** («Placa virtual») y pulsa el
+icono del globo (**Abrir en el navegador**). Con VS Code en inglés, la pestaña es **PORTS** y el botón
+**Open in Browser**.
+
+![Pestaña Puertos con el puerto 8080 «Placa virtual» y el icono del globo, Abrir en el navegador](img/placa-puertos.png)
 
 Para pararla, `Ctrl+C` en la terminal. Solo puede haber una placa abierta a la vez: todas usan el 8080.
 La ficha completa del comando está en [comandos-lab.md](comandos-lab.md#placa-sh).
@@ -50,6 +53,12 @@ La ficha completa del comando está en [comandos-lab.md](comandos-lab.md#placa-s
 
 El tiempo de la placa es **simulado**: cada paso de la placa avanza el reloj de la simulación unos
 nanosegundos, y la página se refresca varias veces por segundo.
+
+![Placa del decodificador bcd7 con d = 7: el display muestra un 7, los LEDs de seg y el osciloscopio con d y seg](img/M03-02-placa-7.png)
+
+Al desplegar **Esquema sintetizado (Yosys)** se ve el circuito; aquí, el del contador de M04-02:
+
+![Esquema del contador: un registro $sdffe con clk, en y rst, y un sumador $add que suma 1 a q](img/M04-02-placa-esquema.png)
 
 <a id="placa-yaml"></a>
 ## 3. Describir una placa: `placa.yaml`

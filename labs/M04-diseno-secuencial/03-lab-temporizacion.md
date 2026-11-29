@@ -300,7 +300,7 @@ Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh) · Hoja: [`placa.yaml`]
      0.00ns INFO     cocotb.intermitente                Placa virtual de 'intermitente' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre **PORTS** → 8080 → **Open in Browser**. El LED `led` cambia cada 200 µs de tiempo simulado
+Abre **PUERTOS** (PORTS) → 8080 → **Abrir en el navegador**. El LED `led` cambia cada 200 µs de tiempo simulado
 (500 «ms» de 20 ciclos de 20 ns): en el **Osciloscopio** se ve una onda cuadrada con flancos en
 200 µs, 400 µs, 600 µs… En tiempo real, el LED cambia aproximadamente cada segundo; si la máquina
 va justa, algo más despacio, porque la placa simula cada ciclo. Mantén pulsado **rst**: el LED se apaga

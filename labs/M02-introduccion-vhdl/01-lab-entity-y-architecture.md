@@ -374,7 +374,7 @@ scripts/placa.sh ejercicios/M02-01-entity-y-architecture
      0.00ns INFO     cocotb.semisumador                 Placa virtual de 'semisumador' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre la página (pestaña **PORTS**, puerto 8080, **Open in Browser**). En **ENTRADAS** hay dos
+Abre la página (pestaña **PUERTOS** (PORTS), puerto 8080, **Abrir en el navegador**). En **ENTRADAS** hay dos
 interruptores, `a` y `b`; en **SALIDAS**, dos LEDs, `cout` y `s`. Sube los dos interruptores: se
 enciende `cout` y `s` queda apagado (`1 + 1 = 10`). En el **Osciloscopio**, la traza `cout&s` pasa a valer
 2. En **Esquema sintetizado ([Yosys](../glosario/01-diseno-digital.md#yosys))** se ven dos celdas, `$xor` y `$and`: las dos líneas de la architecture.

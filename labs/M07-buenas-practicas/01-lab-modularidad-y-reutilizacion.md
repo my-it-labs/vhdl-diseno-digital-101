@@ -376,7 +376,7 @@ Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh) · [la placa virtual](.
      0.00ns INFO     cocotb.sumador_tresbits            Placa virtual de 'sumador_tresbits' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre la página (pestaña **PORTS**, puerto 8080, **Open in Browser**). En **ENTRADAS**, pon `a = 6`
+Abre la página (pestaña **PUERTOS** (PORTS), puerto 8080, **Abrir en el navegador**). En **ENTRADAS**, pon `a = 6`
 (`110`), `b = 3` (`011`) y `cin = 0`. En **SALIDAS**, `cout` se enciende y `s` vale `1` (`001`): la palabra
 `cout&s` del **Osciloscopio** es `1001`, 9. Abajo, **Esquema sintetizado (Yosys)** enseña las mismas tres
 cajas del paso 9. Para la placa con `Ctrl+C`. La placa enseña; los 143 casos del testbench garantizan.

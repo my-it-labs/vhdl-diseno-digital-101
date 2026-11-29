@@ -370,7 +370,7 @@ scripts/placa.sh ejercicios/M01-02-puertas-y-tablas-de-verdad
      0.00ns INFO     cocotb.puertas                     Placa virtual de 'puertas' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Si no se abre sola: pestaña **PORTS** → puerto **8080** → **Open in Browser**. Recorre la tabla de verdad
+Si no se abre sola: pestaña **PUERTOS** (PORTS) → puerto **8080** → **Abrir en el navegador**. Recorre la tabla de verdad
 con los interruptores de **ENTRADAS**:
 
 | Mueves | `y_and` | `y_or` | `y_not` |

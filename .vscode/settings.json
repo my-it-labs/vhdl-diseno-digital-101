@@ -1,0 +1,6 @@
+{
+  // La extensión VHDL LS abre los .vhd como ISO 8859-1; los del curso son UTF-8 (acentos en los comentarios)
+  "[vhdl]": {
+    "files.encoding": "utf8"
+  }
+}

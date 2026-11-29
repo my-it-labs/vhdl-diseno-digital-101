@@ -385,7 +385,7 @@ scripts/placa.sh ejercicios/M06-03-testbench-de-un-diseno-ajeno
 
 Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh)
 
-**Resultado esperado** (última línea; Codespaces abre la página, o búscala en **PORTS** → 8080 → **Open in Browser**):
+**Resultado esperado** (última línea; Codespaces abre la página, o búscala en **PUERTOS** (PORTS) → 8080 → **Abrir en el navegador**):
 
 ```text
      0.00ns INFO     cocotb.paridad8                    Placa virtual de 'paridad8' en http://localhost:8080  (Ctrl+C para parar)

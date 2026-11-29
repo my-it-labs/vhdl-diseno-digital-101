@@ -18,6 +18,8 @@ algo vivo: si cambias el VHDL, vuelve a simular y vuelve a abrir el fichero. Lo 
 
 Si VS Code pregunta con qué abrirlo, elige **Surfer**.
 
+![wave.ghw abierto en Surfer: el Explorador con build/wave.ghw, el panel Scopes con el testbench y la vista de ondas aún vacía](img/surfer-abrir.png)
+
 > [!NOTE]
 > La apertura rápida (`Ctrl+P`) **no encuentra** `wave.ghw`: `build/` está en `.gitignore` y VS Code no lo
 > busca. Ábrelo desde el **Explorador** o con `code build/wave.ghw`.
@@ -46,6 +48,12 @@ Al abrirlo, la vista de ondas está vacía: tú eliges qué señales ver.
 > añades `cin`, verás `2 + 1 = 4` y parecerá un error: es `2 + 1 + 1`. Si ves filas con «Not available»,
 > son de una vista anterior con señales que ya no existen: quítalas.
 
+![Surfer con mux4_tb seleccionado en Scopes, sus variables en Variables y las siete señales añadidas a la vista](img/surfer-anadir-senales.png)
+
+> [!NOTE]
+> El eje de tiempos sale en **fs** (femtosegundos): `10000000 fs` son 10 ns. Para leerlo en ns:
+> **Settings** → **Time unit** → **ns**. Se ajusta en cada fichero que abres.
+
 <a id="formato-bus"></a>
 ## 3. Ver un bus como número
 
@@ -54,6 +62,10 @@ defecto puede salir en hexadecimal.
 
 1. Haz clic derecho en el nombre de la señal (a la izquierda de la onda).
 2. En **Format**, elige **Unsigned** (decimal sin signo), **Signed** (con signo) o **Binary** (bits).
+
+![Menú contextual de una señal en Surfer con el submenú Format: Binary, Hexadecimal, Signed, Unsigned…](img/surfer-format.png)
+
+Un `std_logic_vector` sale en hexadecimal; un `unsigned` o un `signed` ya sale en decimal.
 
 | Para… | Formato |
 |-------|---------|
@@ -71,7 +83,9 @@ defecto puede salir en hexadecimal.
 3. Para medir un ancho, pon el cursor en la subida y apunta el tiempo; después en la bajada. La resta es
    el ancho del pulso.
 4. Para acercarte, usa la rueda del ratón con `Ctrl` sobre las ondas; para ver toda la simulación,
-   **zoom to fit** (ajustar al ancho).
+   **View** → **Zoom to fit** (ajustar al ancho).
+
+![Ondas del multiplexor en decimal con el cursor en 35 ns: la columna de valores muestra sel = 3 e y = 12](img/M03-01-surfer-cursor.png)
 
 > [!TIP]
 > Medir con el cursor sirve para **entender**; para **garantizar** que un tiempo es correcto, lo mide el

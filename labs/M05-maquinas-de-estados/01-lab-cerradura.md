@@ -221,6 +221,8 @@ code build/wave.ghw
 Surfer escribe dentro de la banda de `estado` el **nombre** del estado y no un número: el fichero GHW
 guarda el tipo enumerado con sus nombres (en minúsculas, como los guarda [GHDL](../glosario/01-diseno-digital.md#ghdl)).
 
+![Ondas de la cerradura con el cursor en 27 ns: estado_sig ya vale dos y estado sigue en uno hasta el flanco de 35 ns](../img/M05-01-estados.png)
+
 > [!NOTE]
 > Estos instantes salen del testbench: el reset ocupa el flanco de 5 ns y cada `pulsar` sube la tecla
 > 1 ns después de un flanco. Si añades una señal y ves «Not available», es de una vista anterior: quítala.
@@ -348,7 +350,7 @@ scripts/placa.sh ejercicios/M05-01-cerradura
      0.00ns INFO     cocotb.cerradura                   Placa virtual de 'cerradura' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre la página (pestaña **PORTS** → puerto 8080, «Placa virtual» → **Open in Browser**; ver
+Abre la página (pestaña **PUERTOS** (PORTS) → puerto 8080, «Placa virtual» → **Abrir en el navegador**; ver
 [la placa virtual](../placa-virtual.md#arrancar)) y:
 
 1. En **ENTRADAS**, en el teclado de `tecla`, pulsa **1**, **2** y **3**, una tras otra.

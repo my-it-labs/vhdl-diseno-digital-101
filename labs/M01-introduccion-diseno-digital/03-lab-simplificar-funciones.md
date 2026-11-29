@@ -389,7 +389,7 @@ scripts/placa.sh ejercicios/M01-03-simplificar-funciones
      0.00ns INFO     cocotb.mayoria_simple              Placa virtual de 'mayoria_simple' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-En la página (**PORTS** → 8080 → **Open in Browser** si no se abre sola):
+En la página (**PUERTOS** (PORTS) → 8080 → **Abrir en el navegador** si no se abre sola):
 
 | Mueves | `a b c` | LED `m` |
 |--------|:-------:|:-------:|

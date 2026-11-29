@@ -159,6 +159,8 @@ Abre `build/wave.ghw` con [Surfer](../glosario/01-diseno-digital.md#surfer) ([c�
 code build/wave.ghw
 ```
 
+![Ondas de mux4_tb en decimal con el cursor en 35 ns: sel = 3 e y_when = y_sel = 12, el valor de d](../img/M03-01-surfer-cursor.png)
+
 ### 5 — Ver el esquema de cada versión con Yosys
 
 El testbench dice que se comportan igual. ¿Son el mismo circuito? Sintetiza cada entidad a Verilog

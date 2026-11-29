@@ -119,13 +119,16 @@ contador4_tb.vhd:64:5:@226ns:(report note): contador4: 22 flancos OK
 ### 4 — Ver el desbordamiento en las ondas
 
 Abre `build/wave.ghw` en [Surfer](../glosario/01-diseno-digital.md#surfer) ([abrir](../surfer.md#abrir)) y añade, desde `contador4_tb`, `clk`,
-`rst`, `en` y `q` ([añadir señales](../surfer.md#anadir-senales)). Clic derecho en `q` → **Format** →
-**Unsigned** ([formato de bus](../surfer.md#formato-bus)).
+`rst`, `en` y `q` ([añadir señales](../surfer.md#anadir-senales)). `q` es `unsigned` y Surfer ya lo escribe
+en decimal; si no, clic derecho en `q` → **Format** → **Unsigned** ([formato de bus](../surfer.md#formato-bus)).
+Pon el eje en ns: **Settings** → **Time unit** → **ns**.
 
 **Resultado esperado:** `q` sube de uno en uno en cada [flanco de subida](../glosario/04-secuencial.md#flanco-de-subida): 1 en 15 ns, 2 en 25 ns…
 15 en 155 ns y **0 en 165 ns**, sin ningún cambio de `rst`. Pon `q` en **Binary** y mira ese flanco:
 `1111` pasa a `0000`, los cuatro bits a la vez. A partir de 185 ns (`en = 0`) `q` se queda en 1
 durante tres flancos, y en 215 ns el reset lo devuelve a 0.
+
+![Ondas de contador4_tb con el cursor en 165 ns: q pasa de 15 a 0 sin que rst cambie; desde 185 ns, con en = 0, q se queda en 1](../img/M04-02-desbordamiento.png)
 
 ### 5 — Romper: el `+` sin `numeric_std`
 
@@ -297,13 +300,15 @@ Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh) · Hoja: [placa virtual
      0.00ns INFO     cocotb.contador4                   Placa virtual de 'contador4' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre **PORTS** → puerto 8080 → **Open in Browser**.
+Abre **PUERTOS** (PORTS) → puerto 8080 → **Abrir en el navegador**.
 
 1. Con `en` abajo, `q` está quieto en 0.
 2. Sube el interruptor **en**: los 4 LEDs de `q` cuentan en binario, cuatro valores por segundo
    (0001, 0010, 0011…), y el valor en `dec` sube hasta 15 y vuelve a 0.
 3. Baja **en**: `q` se queda en el valor en que estaba.
 4. Mantén pulsado **rst**: `q` vuelve a 0 en el siguiente flanco.
+
+![Placa de contador4 con en arriba: los LEDs de q marcan 1101 (13) y el osciloscopio muestra q cambiando desde que sube en](../img/M04-02-placa-contando.png)
 
 `Ctrl+C` en la terminal para terminar.
 
@@ -610,7 +615,8 @@ la rama del reset.
 | `bound check failure at …` al llegar al final | `natural range` sin vuelta escrita | `if cuenta = 15 then cuenta <= 0; else cuenta <= cuenta + 1; end if;` |
 | `NUMERIC_STD.TO_UNSIGNED: vector truncated` | `integer` sin `range` que pasa de 15 | Usar `unsigned(3 downto 0)` o `natural range 0 to 15` |
 | El contador no se para con `en = 0` | La cuenta no está condicionada por `en` | `elsif en = '1' then` |
-| En Surfer `q` sale en hexadecimal (`F`, `A`…) | Formato por defecto | **Format** → **Unsigned** |
+| En Surfer `q` sale en hexadecimal (`F`, `A`…) | `q` declarada como `std_logic_vector` (un `unsigned` ya sale en decimal) | **Format** → **Unsigned** |
+| En Surfer el eje dice `10000000 fs` | Unidad por defecto: femtosegundos | **Settings** → **Time unit** → **ns** |
 | En «Constrúyelo tú», `fin` siempre `U` | Falta el bloque del paso 4 | Pegarlo debajo de `-- --- PASO 4` |
 
 ## Conclusiones

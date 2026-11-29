@@ -126,6 +126,10 @@ una cuenta de GitHub y un navegador.
 | La placa virtual | [Placa virtual](labs/placa-virtual.md) |
 | Conceptos | [Glosario](labs/glosario/README.md) |
 
+El aviso de confianza que sale al abrir el Codespace por primera vez:
+
+![Aviso «¿Confía en los autores de los archivos de esta carpeta?» con el botón Confiar en la carpeta y continuar](labs/img/entorno-confiar-carpeta.png)
+
 ### Cómo está organizado el repositorio
 
 | Carpeta | Qué hay |

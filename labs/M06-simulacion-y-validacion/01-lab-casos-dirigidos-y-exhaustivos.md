@@ -338,7 +338,7 @@ scripts/placa.sh ejercicios/M06-01-casos-dirigidos-y-exhaustivos
 
 Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh)
 
-**Resultado esperado** (última línea; Codespaces abre la página, o búscala en **PORTS** → 8080 → **Open in Browser**):
+**Resultado esperado** (última línea; Codespaces abre la página, o búscala en **PUERTOS** (PORTS) → 8080 → **Abrir en el navegador**):
 
 ```text
      0.00ns INFO     cocotb.sumador_tresbits            Placa virtual de 'sumador_tresbits' en http://localhost:8080  (Ctrl+C para parar)

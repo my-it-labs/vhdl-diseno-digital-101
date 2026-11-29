@@ -289,7 +289,7 @@ Ficha: [`scripts/placa.sh`](../comandos-lab.md#placa-sh) · Hoja: [placa virtual
      0.00ns INFO     cocotb.registro4                   Placa virtual de 'registro4' en http://localhost:8080  (Ctrl+C para parar)
 ```
 
-Abre la pestaña **PORTS**, puerto 8080 («Placa virtual»), **Open in Browser**. En **ENTRADAS** hay un
+Abre la pestaña **PUERTOS** (PORTS), puerto 8080 («Placa virtual»), **Abrir en el navegador**. En **ENTRADAS** hay un
 pulsador `rst`, un interruptor `en` y cuatro interruptores `d`; en **SALIDAS**, cuatro LEDs `q`.
 
 1. Al arrancar, `q` no tiene valor (nadie lo ha cargado). Mantén pulsado **rst** un momento: `q` pasa a 0.

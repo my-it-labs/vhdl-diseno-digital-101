@@ -119,7 +119,7 @@ una cuenta de GitHub y un navegador.
 
 | Qué | Dónde |
 |-----|-------|
-| Abrir el entorno | En GitHub, **Code** → **Codespaces** → **Create codespace on main**. La primera vez instala las herramientas; la terminal termina con `Entorno listo` |
+| Abrir el entorno | En GitHub, **Code** → **Codespaces** → **Create codespace on main**. La primera vez instala las herramientas; la terminal termina con `Entorno listo`. Si VS Code pregunta si confías en los autores de la carpeta, elige **Confiar en la carpeta y continuar** (sin eso, Surfer y VHDL LS no se activan) |
 | Comprobar las herramientas | [M01-01 — Simular un circuito sin placa](labs/M01-introduccion-diseno-digital/01-lab-simular-sin-placa.md) |
 | Comandos del curso | [Fichas de comandos](labs/comandos-lab.md) |
 | Ver las ondas | [Surfer](labs/surfer.md) |

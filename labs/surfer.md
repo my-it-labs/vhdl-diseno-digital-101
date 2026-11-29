@@ -18,6 +18,14 @@ algo vivo: si cambias el VHDL, vuelve a simular y vuelve a abrir el fichero. Lo 
 
 Si VS Code pregunta con qué abrirlo, elige **Surfer**.
 
+> [!NOTE]
+> La apertura rápida (`Ctrl+P`) **no encuentra** `wave.ghw`: `build/` está en `.gitignore` y VS Code no lo
+> busca. Ábrelo desde el **Explorador** o con `code build/wave.ghw`.
+>
+> Si la ventana dice **Modo restringido** (barra azul arriba o en la barra de estado), VS Code no ha
+> activado aún las extensiones del repositorio. Pulsa en el aviso y elige **Confiar en la carpeta y
+> continuar**: el repositorio es el del curso.
+
 ```bash
 # También puedes abrirlo desde la terminal (en la carpeta del ejercicio)
 code build/wave.ghw

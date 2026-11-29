@@ -1,0 +1,15 @@
+# Placa virtual de la cerradura: scripts/placa.sh ejercicios/M05-01-cerradura   (código: 1-2-3)
+top: cerradura           # entidad que se "monta" en la placa (el diseño, no el testbench)
+
+reloj: { senal: clk, periodo_ns: 10 }   # la placa genera el reloj de 10 ns
+ns_por_paso: 10          # un paso de la placa = un ciclo de reloj: el pulso de la tecla dura un ciclo
+
+entradas:
+  - { senal: rst, control: pulsador }   # vale 1 mientras lo mantienes pulsado
+  - senal: tecla
+    ancho: 4
+    control: teclado     # teclado hexadecimal 4x4
+    pulso: tecla_valida  # al pulsar una tecla, tecla_valida = 1 durante un paso (tecla y pulso a la vez)
+
+salidas:
+  - { senal: abierta }   # LED: 1 = abierta

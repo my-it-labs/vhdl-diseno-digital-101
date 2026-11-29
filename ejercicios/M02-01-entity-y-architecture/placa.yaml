@@ -1,0 +1,17 @@
+# Placa virtual del semisumador: scripts/placa.sh ejercicios/M02-01-entity-y-architecture
+top: semisumador         # entidad que se "monta" en la placa (el diseño, no el testbench)
+
+entradas:                # pines de entrada -> interruptores
+  - senal: a
+  - senal: b
+
+salidas:                 # pines de salida -> LEDs
+  - senal: cout          # acarreo (el bit de más peso)
+  - senal: s             # suma
+
+osciloscopio:
+  - a
+  - b
+  - cout
+  - s
+  - { nombre: "cout&s", concat: [cout, s] }   # el resultado como número de 2 bits

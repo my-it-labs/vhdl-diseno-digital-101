@@ -1,0 +1,12 @@
+# Placa virtual de tu función de 4 variables: scripts/placa.sh construye/M01-03-simplificar-funciones
+top: funcion4
+
+entradas:
+  - senal: a
+  - senal: b
+  - senal: c
+  - senal: d
+
+salidas:
+  - senal: f_canonica
+  - senal: f_simple

@@ -1,0 +1,19 @@
+# Placa virtual del sumador completo: scripts/placa.sh ejercicios/M02-02-senales-internas
+top: sumador_completo    # el diseño, no el testbench
+
+entradas:
+  - senal: a
+  - senal: b
+  - senal: cin           # acarreo de entrada: un interruptor más
+
+salidas:
+  - senal: cout
+  - senal: s
+
+osciloscopio:
+  - a
+  - b
+  - cin
+  - cout
+  - s
+  - { nombre: "cout&s", concat: [cout, s] }   # el resultado como número de 2 bits (0..3)

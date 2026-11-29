@@ -1,0 +1,17 @@
+# Placa virtual de tu sumador de N bits (N = 4 por defecto): scripts/placa.sh construye/M07-01-modularidad-y-reutilizacion
+top: sumador_n
+
+entradas:
+  - { senal: a,   ancho: 4 }        # 4 interruptores = un número de 4 bits (0..15)
+  - { senal: b,   ancho: 4 }
+  - { senal: cin }
+
+salidas:
+  - { senal: cout }
+  - { senal: s,   ancho: 4 }
+
+osciloscopio:
+  - a
+  - b
+  - cin
+  - { nombre: "cout&s", concat: [cout, s] }   # resultado completo (0..31)

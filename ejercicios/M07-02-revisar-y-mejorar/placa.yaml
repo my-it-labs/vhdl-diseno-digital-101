@@ -1,0 +1,13 @@
+# Placa virtual del avisador (diseño heredado): scripts/placa.sh ejercicios/M07-02-revisar-y-mejorar
+top: avisador
+reloj: { senal: clk, periodo_ns: 10 }   # la placa genera el reloj de 100 MHz
+ns_por_paso: 500                        # un paso de la placa = un paso de la cuenta (50 ciclos)
+pasos_por_segundo: 4                    # 4 pasos por segundo real: se ve contar
+
+entradas:
+  - { senal: r, control: pulsador }     # reset
+  - { senal: e }                        # habilitación
+
+salidas:
+  - { senal: q, ancho: 5 }              # cuenta
+  - { senal: s }                        # aviso

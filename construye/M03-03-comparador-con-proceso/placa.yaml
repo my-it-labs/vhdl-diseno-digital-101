@@ -1,0 +1,9 @@
+# Placa virtual de tu codificador de prioridad: scripts/placa.sh construye/M03-03-comparador-con-proceso
+top: prioridad4
+
+entradas:
+  - { senal: r, ancho: 4 }     # cuatro interruptores: las peticiones
+
+salidas:
+  - { senal: idx, ancho: 2 }   # quién gana
+  - senal: valido

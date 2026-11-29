@@ -1,0 +1,10 @@
+# Placa virtual de la función mayoría: scripts/placa.sh ejercicios/M01-03-simplificar-funciones
+top: mayoria_simple      # la versión simplificada (la canónica se comprueba en el testbench)
+
+entradas:
+  - senal: a
+  - senal: b
+  - senal: c
+
+salidas:
+  - senal: m             # 1 si al menos dos entradas valen 1

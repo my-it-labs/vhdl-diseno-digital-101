@@ -1,0 +1,12 @@
+# Placa virtual del multiplexor: scripts/placa.sh ejercicios/M03-01-multiplexor
+top: mux4                # entidad que se monta (cámbiala por mux4_sel para ver la otra versión)
+
+entradas:                # 18 interruptores: cuatro buses de 4 bits y el selector
+  - { senal: a,   ancho: 4 }
+  - { senal: b,   ancho: 4 }
+  - { senal: c,   ancho: 4 }
+  - { senal: d,   ancho: 4 }
+  - { senal: sel, ancho: 2 }
+
+salidas:
+  - { senal: y, ancho: 4 }   # el bus elegido, en LEDs y en número

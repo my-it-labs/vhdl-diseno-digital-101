@@ -1,0 +1,12 @@
+# Placa virtual de tu semáforo: scripts/placa.sh construye/M05-01-cerradura
+top: semaforo
+genericos: { T_VERDE: 90, T_AMBAR: 30, T_ROJO: 90 }   # a 30 ciclos por segundo: 3 s, 1 s y 3 s
+reloj: { senal: clk, periodo_ns: 10 }   # la placa genera el reloj de 10 ns
+ns_por_paso: 10          # un paso = un ciclo de reloj
+pasos_por_segundo: 30    # 30 ciclos por segundo real
+entradas:
+  - { senal: rst, control: pulsador }
+salidas:
+  - { senal: luz_verde }
+  - { senal: luz_ambar }
+  - { senal: luz_roja }

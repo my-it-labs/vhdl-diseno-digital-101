@@ -1,0 +1,11 @@
+# Placa virtual de las puertas básicas: scripts/placa.sh ejercicios/M01-02-puertas-y-tablas-de-verdad
+top: puertas             # entidad que se monta (el diseño, no el testbench)
+
+entradas:                # interruptores de 1 bit
+  - senal: a
+  - senal: b
+
+salidas:                 # un LED por puerta
+  - senal: y_and
+  - senal: y_or
+  - senal: y_not

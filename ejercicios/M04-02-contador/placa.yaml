@@ -1,0 +1,13 @@
+# Placa virtual del contador de 4 bits: scripts/placa.sh ejercicios/M04-02-contador
+top: contador4
+
+reloj: { senal: clk, periodo_ns: 10 }   # el "oscilador de cristal" de la placa
+ns_por_paso: 10                         # 1 paso = 1 ciclo de reloj
+pasos_por_segundo: 4                    # a cámara lenta: 4 cuentas por segundo
+
+entradas:
+  - { senal: rst, control: pulsador }   # vale 1 solo mientras lo mantienes pulsado
+  - { senal: en }                       # interruptor: 1 = contar
+
+salidas:
+  - { senal: q, ancho: 4 }              # 4 LEDs y el valor en dec/bin/hex

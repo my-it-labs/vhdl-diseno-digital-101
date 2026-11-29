@@ -1,0 +1,9 @@
+# Placa virtual de tu decodificador hexadecimal: scripts/placa.sh construye/M03-02-decodificador-7-segmentos
+top: hex7
+
+entradas:
+  - { senal: d, ancho: 4 }
+
+salidas:
+  - { senal: seg, ancho: 7, vista: 7seg, activo_bajo: true }   # el display
+  - { senal: seg, ancho: 7 }                                   # los mismos bits en LEDs

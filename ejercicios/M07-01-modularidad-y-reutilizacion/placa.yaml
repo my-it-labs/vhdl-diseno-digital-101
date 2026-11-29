@@ -1,0 +1,19 @@
+# Placa virtual del sumador de 3 bits: scripts/placa.sh ejercicios/M07-01-modularidad-y-reutilizacion
+top: sumador_tresbits     # se monta el diseño de más arriba de la jerarquía
+
+entradas:
+  - { senal: a,   ancho: 3 }        # 3 interruptores = un número de 3 bits
+  - { senal: b,   ancho: 3 }
+  - { senal: cin }
+
+salidas:
+  - { senal: cout }
+  - { senal: s,   ancho: 3 }
+
+osciloscopio:
+  - a
+  - b
+  - cin
+  - s
+  - cout
+  - { nombre: "cout&s", concat: [cout, s] }   # palabra completa del resultado (0..15)

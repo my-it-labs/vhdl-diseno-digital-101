@@ -1,0 +1,10 @@
+# Placa virtual de tu semirrestador: scripts/placa.sh construye/M02-01-entity-y-architecture
+top: semirrestador
+
+entradas:
+  - senal: a
+  - senal: b
+
+salidas:
+  - senal: bout          # préstamo
+  - senal: d             # diferencia

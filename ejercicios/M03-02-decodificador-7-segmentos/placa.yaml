@@ -1,0 +1,9 @@
+# Placa virtual del decodificador BCD: scripts/placa.sh ejercicios/M03-02-decodificador-7-segmentos
+top: bcd7
+
+entradas:
+  - { senal: d, ancho: 4 }   # cuatro interruptores: la cifra en binario
+
+salidas:
+  - { senal: seg, ancho: 7, vista: 7seg, activo_bajo: true }   # el display
+  - { senal: seg, ancho: 7 }                                   # los mismos bits en LEDs

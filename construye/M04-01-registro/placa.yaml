@@ -1,0 +1,15 @@
+# Placa virtual del registro de desplazamiento: scripts/placa.sh construye/M04-01-registro
+top: desplazamiento4
+
+reloj: { senal: clk, periodo_ns: 10 }
+ns_por_paso: 10                         # 1 paso = 1 ciclo de reloj
+pasos_por_segundo: 2                    # 2 flancos por segundo: se ve cada bit entrar
+
+entradas:
+  - { senal: rst, control: pulsador }
+  - { senal: din }                      # el bit que entra por la derecha
+
+salidas:
+  - { senal: q, ancho: 4 }
+
+osciloscopio: [clk, rst, din, q]

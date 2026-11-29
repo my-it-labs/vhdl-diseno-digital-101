@@ -1,0 +1,17 @@
+# Placa virtual del LED intermitente: scripts/placa.sh ejercicios/M04-03-temporizacion
+top: intermitente
+
+# Escala de tiempo: reloj de 50 MHz (20 ns) y CICLOS_MS = 20, así que cada "ms" del diseño
+# dura 20 ciclos = 400 ns simulados. El LED cambia cada 500 "ms" = 200 µs simulados.
+# El VHDL no cambia: solo el valor del generic.
+genericos: { CICLOS_MS: 20, MEDIO_PERIODO_MS: 500 }
+reloj: { senal: clk, periodo_ns: 20 }
+ns_por_paso: 8000                       # cada paso simula 400 ciclos (20 "ms" del diseño)
+pasos_por_segundo: 25                   # 25 x 20 "ms" = 500 "ms" por segundo real: un cambio por segundo
+ventanas_ns: [1000000, 2000000]
+
+entradas:
+  - { senal: rst, control: pulsador }
+
+salidas:
+  - { senal: led }

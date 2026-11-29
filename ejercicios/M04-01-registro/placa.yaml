@@ -1,0 +1,16 @@
+# Placa virtual del registro de 4 bits: scripts/placa.sh ejercicios/M04-01-registro
+top: registro4
+
+reloj: { senal: clk, periodo_ns: 10 }   # la placa hace de oscilador: genera clk
+ns_por_paso: 10                         # 1 paso = 1 ciclo de reloj
+pasos_por_segundo: 2                    # a cámara lenta: 2 flancos por segundo
+
+entradas:
+  - { senal: rst, control: pulsador }   # vale 1 solo mientras lo mantienes pulsado
+  - { senal: en }                       # interruptor: 1 = cargar
+  - { senal: d, ancho: 4 }              # 4 interruptores: el dato
+
+salidas:
+  - { senal: q, ancho: 4 }              # 4 LEDs: lo que el registro ha guardado
+
+osciloscopio: [clk, rst, en, d, q]

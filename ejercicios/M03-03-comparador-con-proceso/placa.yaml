@@ -1,0 +1,11 @@
+# Placa virtual del comparador: scripts/placa.sh ejercicios/M03-03-comparador-con-proceso
+top: comparador4
+
+entradas:
+  - { senal: a, ancho: 4 }
+  - { senal: b, ancho: 4 }
+
+salidas:
+  - senal: igual
+  - senal: mayor
+  - senal: menor

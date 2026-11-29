@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "name": "vhdl-diseno-digital-101",
+      "path": "/home/david/Cursos/vhdl-diseno-digital-101"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    }
+  }
+}

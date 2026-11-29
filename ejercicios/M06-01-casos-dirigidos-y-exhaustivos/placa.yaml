@@ -1,0 +1,19 @@
+# Placa virtual del sumador de 3 bits: scripts/placa.sh ejercicios/M06-01-casos-dirigidos-y-exhaustivos
+top: sumador_tresbits
+
+entradas:
+  - { senal: a,   ancho: 3 }        # 3 interruptores = un número de 3 bits
+  - { senal: b,   ancho: 3 }
+  - { senal: cin }
+
+salidas:
+  - { senal: cout }
+  - { senal: s,   ancho: 3 }
+
+osciloscopio:                       # qué trazas dibujar
+  - a
+  - b
+  - cin
+  - s
+  - cout
+  - { nombre: "cout&s", concat: [cout, s] }   # palabra completa del resultado

@@ -1,0 +1,14 @@
+# Placa virtual del flip-flop D: scripts/placa.sh ejercicios/M04-00-reloj-y-flip-flops
+top: ffd
+
+reloj: { senal: clk, periodo_ns: 10 }
+ns_por_paso: 10                         # 1 paso = 1 ciclo de reloj
+pasos_por_segundo: 1                    # 1 flanco por segundo: se ve q esperar al flanco
+
+entradas:
+  - { senal: d }
+
+salidas:
+  - { senal: q }
+
+osciloscopio: [clk, d, q]

@@ -1,0 +1,10 @@
+# Placa virtual de la puerta AND: scripts/placa.sh ejercicios/M01-01-simular-sin-placa
+top: puerta_and          # entidad que se "monta" en la placa (el diseño, no el testbench)
+
+entradas:                # pines de entrada -> interruptores
+  - senal: a
+  - senal: b
+
+salidas:                 # pines de salida -> LEDs
+  - senal: y             # AND
+  - senal: z             # XOR

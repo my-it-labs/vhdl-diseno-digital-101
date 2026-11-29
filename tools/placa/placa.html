@@ -1,0 +1,241 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Placa virtual</title>
+<!-- Placa virtual genérica: se construye a partir del placa.json del laboratorio. -->
+<style>
+  body { font-family: system-ui; background: #1d2a1f; color: #ddd; display: flex; flex-direction: column;
+         align-items: center; gap: 18px; padding: 30px; margin: 0 }
+  .placa { background: #2f5233; border-radius: 12px; padding: 20px 32px; box-shadow: 0 6px 20px #0008; min-width: 500px }
+  h2 { margin: 0 0 6px; font-weight: 500 } h3 { margin: 14px 0 8px; font-size: 12px; opacity: .6; font-weight: 500; letter-spacing: .1em }
+  .zona { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end }
+  .grupo { text-align: center } .bits { display: flex; gap: 8px; justify-content: center; align-items: center }
+  .lab { font: 12px monospace; opacity: .85; margin-top: 6px } .num { font: 700 14px monospace; color: #9f9 }
+  .sw { width: 26px; height: 44px; border-radius: 5px; background: #555; cursor: pointer; position: relative; border: none }
+  .sw::after { content: ""; position: absolute; left: 3px; width: 20px; height: 18px; background: #ccc; border-radius: 3px; top: 23px; transition: .1s }
+  .sw.on { background: #3a7 } .sw.on::after { top: 3px }
+  .btn { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #222; background: #c33; cursor: pointer; box-shadow: 0 3px 0 #111 }
+  .btn.on { transform: translateY(3px); box-shadow: none; background: #f55 }
+  .led { width: 22px; height: 22px; border-radius: 50%; background: #400; box-shadow: inset 0 0 4px #000 }
+  .led.on { background: #f33; box-shadow: 0 0 12px #f33 } .led.x { background: #554 }
+  .seg7 { background: #111; border-radius: 6px; padding: 6px }
+  .seg7 polygon { fill: #2a0d0d } .seg7 polygon.on { fill: #f33; filter: drop-shadow(0 0 3px #f33) }
+  .osc { background: #0b0f0c; border-radius: 12px; padding: 14px 18px; box-shadow: 0 6px 20px #0008 }
+  .osc header { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 8px; font-size: 13px }
+  .osc button, .osc select { background: #333; color: #ddd; border: 1px solid #555; border-radius: 5px; padding: 3px 8px }
+  .teclado { display: grid; grid-template-columns: repeat(4, 38px); gap: 6px; background: #222; padding: 8px; border-radius: 8px }
+  .tecla { height: 34px; border: none; border-radius: 5px; background: #ddd; font: 700 15px monospace; cursor: pointer; box-shadow: 0 3px 0 #888 }
+  .tecla:active, .tecla.on { transform: translateY(3px); box-shadow: none; background: #fc3 }
+  .esquema { background: #0b0f0c; border-radius: 12px; padding: 14px 18px; box-shadow: 0 6px 20px #0008; max-width: 90vw }
+  .esquema summary { cursor: pointer; font-size: 13px } .esquema img { background: #fff; border-radius: 6px; margin-top: 10px; max-width: 100% }
+  .servo text { fill: #ddd; font: 12px monospace }
+  canvas { display: block }
+</style>
+
+<div class="placa">
+  <h2 id="titulo"></h2>
+  <h3>ENTRADAS</h3><div class="zona" id="entradas"></div>
+  <h3>SALIDAS</h3><div class="zona" id="salidas"></div>
+</div>
+
+<div class="osc">
+  <header>
+    <span>Osciloscopio · tiempo simulado: <b id="t">0</b> ns</span>
+    <span>ventana <select id="ventana"></select> ns
+      formato <select id="fmt"><option value="10">dec</option><option value="2">bin</option><option value="16">hex</option></select>
+      <button id="pausa">Pausa</button></span>
+  </header>
+  <canvas id="cv" width="800"></canvas>
+</div>
+
+<details class="esquema" id="esquema" hidden>
+  <summary>Esquema sintetizado (Yosys)</summary>
+  <img id="img-esquema" alt="esquema del circuito">
+</details>
+
+<script>
+const $ = id => document.getElementById(id);
+const nuevo = (etiqueta, clase) => Object.assign(document.createElement(etiqueta), { className: clase || "" });
+const enviar = cambio => fetch("/in", { method: "POST", body: JSON.stringify(cambio) });
+const texto = (v, ancho) => v == null ? "X" :
+  $("fmt").value == "2" ? v.toString(2).padStart(ancho, "0") :
+  $("fmt").value == "16" ? v.toString(16).toUpperCase() : String(v);
+const actualizadores = [];   // funciones que pintan las salidas con cada muestra
+
+function grupo(destino, nombre, ancho) {
+  const g = nuevo("div", "grupo"), fila = nuevo("div", "bits"), lab = nuevo("div", "lab");
+  lab.textContent = ancho > 1 ? `${nombre}(${ancho - 1}..0)` : nombre;
+  g.append(fila, lab); destino.append(g);
+  return { fila, lab, base: lab.textContent };
+}
+
+// ---- Entradas: interruptores (se quedan) o pulsadores (1 mientras se mantienen) ----
+function crearEntrada(cfgEntrada) {
+  const { senal, ancho = 1, control = "interruptores" } = cfgEntrada;
+  const { fila, lab, base } = grupo($("entradas"), senal, ancho);
+  if (control == "teclado") {             // teclado: cada tecla pone su valor (y un pulso opcional)
+    const filas = cfgEntrada.teclas || ["123A", "456B", "789C", "0FED"];
+    const panel = nuevo("div", "teclado");
+    filas.join("").split("").forEach(k => {
+      const t = nuevo("button", "tecla"); t.textContent = k;
+      t.onclick = () => {
+        const v = parseInt(k, 16);
+        enviar(cfgEntrada.pulso
+          ? [{ [senal]: v, [cfgEntrada.pulso]: 1 }, { [cfgEntrada.pulso]: 0 }]   // el pulso dura un paso
+          : { [senal]: v });
+        lab.textContent = `${base} = ${k}` + (cfgEntrada.pulso ? `  (+ pulso en ${cfgEntrada.pulso})` : "");
+      };
+      panel.append(t);
+    });
+    fila.append(panel); return;
+  }
+  if (control == "pulsador") {
+    const b = nuevo("button", "btn"); let pulsado = false;
+    const poner = v => { if (pulsado == v) return; pulsado = v; b.classList.toggle("on", v); enviar({ [senal]: v ? 1 : 0 }); };
+    b.onpointerdown = () => poner(true); b.onpointerup = b.onpointerleave = () => poner(false);
+    fila.append(b); return;
+  }
+  let valor = 0;
+  for (let i = ancho - 1; i >= 0; i--) {
+    const s = nuevo("button", "sw"); s.title = `${senal}(${i})`;
+    s.onclick = () => { valor ^= 1 << i; s.classList.toggle("on"); enviar({ [senal]: valor });
+                        if (ancho > 1) lab.textContent = `${base} = ${valor}`; };
+    fila.append(s);
+  }
+  if (ancho > 1) lab.textContent = `${base} = 0`;
+}
+
+// ---- Salidas: LEDs o display de 7 segmentos ----
+const SEGMENTOS = {   // polígonos de cada segmento en un display de 60x100
+  a: "12,6 48,6 42,12 18,12", b: "50,8 50,46 44,42 44,14", c: "50,54 50,92 44,86 44,58",
+  d: "12,94 48,94 42,88 18,88", e: "10,54 16,58 16,86 10,92", f: "10,8 16,14 16,42 10,46",
+  g: "12,50 18,45 42,45 48,50 42,55 18,55" };
+
+// Ancho (ns) del último pulso completo de una señal de 1 bit, mirando el historial
+function ultimoPulso(hist, senal) {
+  for (let i = hist.length - 1; i > 0; i--) {
+    if (hist[i].v[senal] === 0 && hist[i - 1].v[senal] === 1) {        // bajada
+      for (let j = i - 1; j > 0; j--)
+        if (hist[j].v[senal] === 1 && hist[j - 1].v[senal] === 0) return hist[i].t - hist[j].t;   // subida
+      return null;
+    }
+  }
+  return null;
+}
+
+function crearSalida(cfgSalida) {
+  const { senal, ancho = 1, vista = "leds", activo_bajo = false, orden = "abcdefg" } = cfgSalida;
+  const { fila, lab, base } = grupo($("salidas"), senal, ancho);
+  if (vista == "servo") {                  // servo: el brazo gira según el ancho del pulso
+    const { min_ns, max_ns, ns_por_us = 1000 } = cfgSalida;
+    fila.innerHTML = `<svg class="servo" width="170" height="110" viewBox="0 0 170 110">
+      <rect x="35" y="60" width="100" height="45" rx="6" fill="#1d3b8f"/>
+      <path d="M 25 60 A 60 60 0 0 1 145 60" fill="none" stroke="#5a7" stroke-dasharray="2 5"/>
+      <g id="brazo-${senal}" style="transition: transform .3s" transform="rotate(0 85 60)">
+        <rect x="80" y="8" width="10" height="56" rx="5" fill="#eee"/><circle cx="85" cy="60" r="9" fill="#bbb"/>
+      </g></svg>`;
+    const brazo = fila.querySelector("g");
+    actualizadores.push((v, hist) => {
+      const w = ultimoPulso(hist, senal);
+      if (w == null) { lab.textContent = `${base}: esperando pulsos…`; return; }
+      const f = Math.min(1, Math.max(0, (w - min_ns) / (max_ns - min_ns)));
+      const grados = Math.round(f * 180 - 90);
+      brazo.setAttribute("transform", `rotate(${grados} 85 60)`);
+      lab.textContent = `${base}: pulso ${(w / ns_por_us).toFixed(0)} µs → ${grados}°`;
+    });
+    return;
+  }
+  if (vista == "7seg") {
+    fila.innerHTML = `<svg class="seg7" width="60" height="100" viewBox="0 0 60 100">` +
+      [...orden].map(l => `<polygon data-s="${l}" points="${SEGMENTOS[l]}"/>`).join("") + "</svg>";
+    const polys = [...fila.querySelectorAll("polygon")];
+    actualizadores.push(v => {
+      polys.forEach((p, i) => { const bit = v == null ? null : (v >> (ancho - 1 - i)) & 1;
+                                p.classList.toggle("on", bit != null && bit == (activo_bajo ? 0 : 1)); });
+      lab.textContent = `${base} = ${texto(v, ancho)}` + (activo_bajo ? "  (activo bajo)" : "");
+    });
+    return;
+  }
+  const leds = [...Array(ancho)].map(() => fila.appendChild(nuevo("div", "led")));
+  actualizadores.push(v => {
+    leds.forEach((l, i) => { l.classList.toggle("x", v == null);
+                             l.classList.toggle("on", v != null && !!((v >> (ancho - 1 - i)) & 1)); });
+    if (ancho > 1) lab.textContent = `${base} = ${texto(v, ancho)}`;
+  });
+}
+
+// ---- Osciloscopio: dibuja el historial de cambios que manda la simulación ----
+let trazas = [], pausado = false, ultimo = null;
+const cv = $("cv"), g = cv.getContext("2d");
+$("pausa").onclick = e => { pausado = !pausado; e.target.textContent = pausado ? "Seguir" : "Pausa"; };
+
+function prepararOsciloscopio(cfg) {
+  const anchos = {};
+  [...(cfg.entradas || []), ...(cfg.salidas || [])].forEach(p => anchos[p.senal] = p.ancho || 1);
+  (cfg.entradas || []).forEach(p => { if (p.pulso) anchos[p.pulso] = 1; });
+  const lista = cfg.osciloscopio || Object.keys(anchos);
+  trazas = lista.map(t => {
+    if (typeof t == "string") return { nombre: t, ancho: anchos[t], valor: m => m.v[t] };
+    // traza compuesta: concatena señales, como "cout & s" en VHDL
+    const ancho = t.concat.reduce((n, s) => n + anchos[s], 0);
+    return { nombre: t.nombre, ancho, compuesta: true, valor: m => t.concat.reduce(
+      (acc, s) => acc == null || m.v[s] == null ? null : acc * 2 ** anchos[s] + m.v[s], 0) };
+  });
+  const paso = cfg.ns_por_paso || 10;
+  const ventanas = cfg.ventanas_ns || [50, 100, 300, 1000].map(n => n * paso);
+  ventanas.forEach((n, i) => $("ventana").add(new Option(n, n, i == 1, i == 1)));
+  cv.height = trazas.length * 44;
+}
+
+function dibujar({ t, hist }) {
+  const W = cv.width, H = cv.height, izq = 70, fila = H / trazas.length, ven = +$("ventana").value;
+  const x = tt => izq + (tt - (t - ven)) / ven * (W - izq - 10);
+  g.fillStyle = "#0b0f0c"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#1f2a22"; g.lineWidth = 1;
+  for (let i = 0; i <= 10; i++) { const xx = izq + i * (W - izq - 10) / 10; g.beginPath(); g.moveTo(xx, 0); g.lineTo(xx, H); g.stroke(); }
+  trazas.forEach((tr, f) => {
+    const y0 = f * fila + 8, y1 = (f + 1) * fila - 8, mid = (y0 + y1) / 2;
+    const color = tr.ancho == 1 ? "#4f4" : tr.compuesta ? "#6cf" : "#fc3";
+    g.fillStyle = "#9c9"; g.font = "13px monospace"; g.fillText(tr.nombre, 8, mid + 4);
+    g.strokeStyle = color; g.lineWidth = 2;
+    for (let i = 0; i < hist.length; i++) {
+      const tb = i + 1 < hist.length ? hist[i + 1].t : t;
+      if (tb < t - ven) continue;
+      const ta = Math.max(hist[i].t, t - ven), xa = x(ta), xb = x(tb), v = tr.valor(hist[i]);
+      if (v == null) { g.fillStyle = "#a33"; g.fillRect(xa, y0, xb - xa, y1 - y0); continue; }   // 'U'/'X': rojo
+      if (tr.ancho == 1) {
+        const y = v ? y0 : y1, previo = i > 0 ? tr.valor(hist[i - 1]) : v;
+        g.beginPath();
+        g.moveTo(xa, previo != v && hist[i].t >= t - ven ? (v ? y1 : y0) : y);
+        g.lineTo(xa, y); g.lineTo(xb, y); g.stroke();
+      } else {
+        const d = Math.min(4, (xb - xa) / 2);
+        g.beginPath(); g.moveTo(xa, mid); g.lineTo(xa + d, y0); g.lineTo(xb - d, y0); g.lineTo(xb, mid);
+        g.lineTo(xb - d, y1); g.lineTo(xa + d, y1); g.closePath(); g.stroke();
+        const s = texto(v, tr.ancho); g.font = "12px monospace"; const w = g.measureText(s).width;
+        if (xb - xa > w + 10) { g.fillStyle = color; g.fillText(s, (xa + xb - w) / 2, mid + 4); }
+      }
+    }
+  });
+}
+
+// ---- Arranque: pide la configuración y empieza a refrescar ----
+fetch("/config").then(r => r.json()).then(cfg => {
+  $("titulo").textContent = cfg.top; document.title = `Placa · ${cfg.top}`;
+  (cfg.entradas || []).forEach(crearEntrada);
+  const reloj = cfg.reloj;
+  if (reloj) { const { lab } = grupo($("entradas"), reloj.senal, 1); lab.textContent += ` (reloj ${reloj.periodo_ns} ns)`; }
+  const nombres = (cfg.salidas || []).map(s => s.senal);
+  (cfg.salidas || []).forEach(crearSalida);
+  prepararOsciloscopio(cfg);
+  const img = $("img-esquema");                    // el esquema solo aparece si se generó
+  img.onload = () => $("esquema").hidden = false; img.src = "/esquema";
+  setInterval(async () => {
+    const o = await (await fetch("/estado")).json();
+    if (!o.hist.length) return;
+    const u = o.hist[o.hist.length - 1];
+    nombres.forEach((n, i) => actualizadores[i](u.v[n], o.hist));
+    if (!pausado) { $("t").textContent = o.t; ultimo = o; }
+    if (ultimo) dibujar(ultimo);
+  }, 100);
+});
+</script>

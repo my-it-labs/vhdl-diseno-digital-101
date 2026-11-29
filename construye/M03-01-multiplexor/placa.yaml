@@ -1,0 +1,10 @@
+# Placa virtual de tu ALU: scripts/placa.sh construye/M03-01-multiplexor
+top: alu4
+
+entradas:
+  - { senal: a,  ancho: 4 }
+  - { senal: b,  ancho: 4 }
+  - { senal: op, ancho: 2 }   # 00 suma, 01 resta, 10 and, 11 xor
+
+salidas:
+  - { senal: y, ancho: 5 }    # el bit 4 es el acarreo

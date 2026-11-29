@@ -1,0 +1,12 @@
+# Placa virtual de tus cuatro puertas: scripts/placa.sh construye/M01-02-puertas-y-tablas-de-verdad
+top: puertas2
+
+entradas:
+  - senal: a
+  - senal: b
+
+salidas:
+  - senal: y_nand
+  - senal: y_nor
+  - senal: y_xor
+  - senal: y_xnor

@@ -1,0 +1,10 @@
+# Placa virtual del detector de pulsación: scripts/placa.sh ejercicios/M05-00-detector-pulsacion
+top: detector
+reloj: { senal: clk, periodo_ns: 10 }
+ns_por_paso: 10
+pasos_por_segundo: 10    # a cámara lenta: 10 ciclos por segundo real
+entradas:
+  - { senal: rst, control: pulsador }
+  - { senal: boton, control: pulsador }   # 1 mientras lo mantienes pulsado
+salidas:
+  - { senal: pulso }

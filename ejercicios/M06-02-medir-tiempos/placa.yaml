@@ -1,0 +1,20 @@
+# Placa virtual del servo: scripts/placa.sh ejercicios/M06-02-medir-tiempos
+top: servo
+
+# Escala de tiempo: con CICLOS_US = 1 y reloj de 10 ns, 1 "µs" del diseño = 10 ns simulados.
+genericos: { CICLOS_US: 1 }
+reloj: { senal: clk, periodo_ns: 10 }
+ns_por_paso: 20000          # cada paso simula 2000 ciclos (≈ 2 ms del servo)
+pasos_por_segundo: 30       # ≈ 3 periodos de 20 ms por segundo real
+ventanas_ns: [400000, 1000000, 4000000]
+
+entradas:
+  - { senal: rst, control: pulsador }
+  - { senal: pos, ancho: 4 }        # posición 0..8 (más de 8 se queda en 8)
+
+salidas:
+  - senal: pwm
+    vista: servo
+    min_ns: 10000                   # 1000 µs × 10 ns -> brazo a -90°
+    max_ns: 20000                   # 2000 µs × 10 ns -> brazo a +90°
+    ns_por_us: 10                   # para mostrar el ancho en µs del diseño

@@ -1,0 +1,11 @@
+# Placa virtual de tu restador completo: scripts/placa.sh construye/M02-02-senales-internas
+top: restador_completo
+
+entradas:
+  - senal: a
+  - senal: b
+  - senal: bin
+
+salidas:
+  - senal: bout
+  - senal: d

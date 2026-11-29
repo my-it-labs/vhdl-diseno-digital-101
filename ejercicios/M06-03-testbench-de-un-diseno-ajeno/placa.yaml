@@ -1,0 +1,9 @@
+# Placa virtual del detector de paridad: scripts/placa.sh ejercicios/M06-03-testbench-de-un-diseno-ajeno
+top: paridad8
+
+entradas:
+  - { senal: d, ancho: 8 }      # 8 interruptores = un byte
+
+salidas:
+  - { senal: par }              # LED encendido si hay un número par de unos
+  - { senal: impar }

@@ -1,0 +1,14 @@
+# Placa virtual del contador de décadas: scripts/placa.sh construye/M04-02-contador
+top: contador10
+
+reloj: { senal: clk, periodo_ns: 10 }
+ns_por_paso: 10                         # 1 paso = 1 ciclo de reloj
+pasos_por_segundo: 4                    # 4 cuentas por segundo
+
+entradas:
+  - { senal: rst, control: pulsador }
+  - { senal: en }
+
+salidas:
+  - { senal: q, ancho: 4 }
+  - { senal: fin }                      # se enciende en el 9 (con en = 1)

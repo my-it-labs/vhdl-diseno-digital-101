@@ -1,14 +1,18 @@
 {
   "name": "VHDL: diseño digital",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "features": {
-    "ghcr.io/devcontainers/features/sshd:1": {}
-  },
   "postCreateCommand": "bash scripts/instalar-entorno.sh",
-  "remoteEnv": { "PATH": "/opt/venv/bin:${containerEnv:PATH}" },
-  "forwardPorts": [8080],
+  "remoteEnv": {
+    "PATH": "/opt/venv/bin:${containerEnv:PATH}"
+  },
+  "forwardPorts": [
+    8080
+  ],
   "portsAttributes": {
-    "8080": { "label": "Placa virtual", "onAutoForward": "openBrowser" }
+    "8080": {
+      "label": "Placa virtual",
+      "onAutoForward": "openBrowser"
+    }
   },
   "customizations": {
     "vscode": {
@@ -19,8 +23,11 @@
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
-        "files.associations": { "*.vhd": "vhdl" }
+        "files.associations": {
+          "*.vhd": "vhdl"
+        }
       }
     }
-  }
+  },
+  "postStartCommand": "bash scripts/arrancar-ssh.sh || true"
 }

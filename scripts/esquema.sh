@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Atajo: dibuja el circuito que GHDL sintetiza a partir de tu VHDL (SVG con Yosys).
 #   scripts/esquema.sh ejercicios/M01-02-puertas-y-tablas-de-verdad puertas
+#   esquema.sh puertas                                              (dentro de la carpeta: scripts/ está en el PATH)
 # Deja <carpeta>/build/<entidad>.svg (ábrelo en el editor).
 set -euo pipefail
-dir=${1:?uso: scripts/esquema.sh <carpeta> <entidad>}
-top=${2:?falta la entidad}
+# esquema.sh [carpeta] <entidad>: sin carpeta, la actual
+if [[ $# -ge 2 ]]; then dir=$1; shift; else dir=.; fi
+top=${1:?uso: esquema.sh [carpeta] <entidad>}
 cd "$dir"
 mkdir -p build
 opts=(--std=08 --workdir=build)

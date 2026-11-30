@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "postCreateCommand": "bash scripts/instalar-entorno.sh",
   "remoteEnv": {
-    "PATH": "/opt/venv/bin:${containerEnv:PATH}"
+    "PATH": "${containerWorkspaceFolder}/scripts:/opt/venv/bin:${containerEnv:PATH}"
   },
   "forwardPorts": [
     8080

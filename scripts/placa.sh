@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Placa virtual: simula el diseño de una carpeta "en vivo" y lo muestra en el navegador (puerto 8080).
 #   scripts/placa.sh ejercicios/M03-02-decodificador-7-segmentos     (la carpeta debe tener placa.yaml)
+#   placa.sh                                                          (dentro de la carpeta: scripts/ está en el PATH)
 # Ctrl+C para parar.
 set -euo pipefail
-dir=${1:?uso: scripts/placa.sh <carpeta con placa.yaml>}
+dir=${1:-.}                                     # sin argumento, la carpeta actual
+[[ -f $dir/placa.yaml ]] || { echo "uso: placa.sh [carpeta con placa.yaml]  (no hay placa.yaml en $dir)" >&2; exit 2; }
 herramienta=$(cd "$(dirname "$0")/../tools/placa" && pwd)
 export PATH=/opt/venv/bin:$PATH                 # cocotb vive en el entorno de Python del curso
 cd "$dir"

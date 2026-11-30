@@ -20,10 +20,14 @@ navegador (controles) ⇄ HTTP :8080 ⇄ tools/placa/placa.py (cocotb) ⇄ VPI �
 <a id="arrancar"></a>
 ## 1. Arrancarla
 
+Desde la raíz del repositorio, con la carpeta (tiene que tener `placa.yaml`):
+
 ```bash
-# Desde la raíz del repositorio; la carpeta tiene que tener placa.yaml
 scripts/placa.sh ejercicios/M01-01-simular-sin-placa
 ```
+
+Si ya estás dentro de la carpeta del ejercicio o de `construye/`, basta con `placa.sh`: `scripts/` está en
+el `PATH` del Codespace.
 
 **Resultado esperado** (última línea; antes salen los mensajes de carga de cocotb):
 

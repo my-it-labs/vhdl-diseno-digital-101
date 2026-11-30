@@ -156,11 +156,18 @@ Abre `build/puerta_and.svg` en el editor para ver el dibujo. Cómo se lee:
 `ghdl -m <tb>` y `ghdl -r <tb> --assert-level=error --wave=build/wave.ghw`. Si no le dices qué testbench,
 usa el primer `*_tb.vhd` de la carpeta.
 
+Desde la raíz del repositorio, con la carpeta:
+
 ```bash
-# Desde la raíz del repositorio
 scripts/sim.sh ejercicios/M01-01-simular-sin-placa
-# Con un testbench concreto (si la carpeta tiene varios)
-scripts/sim.sh ejercicios/M02-01-entity-y-architecture semisumador_tb
+```
+
+Dentro de la carpeta del ejercicio, sin ruta (`scripts/` está en el `PATH` del Codespace); con un
+testbench concreto si la carpeta tiene varios:
+
+```bash
+sim.sh
+sim.sh semisumador_tb
 ```
 
 - **Bien / mal:** lo mismo que [`ghdl -r`](#ghdl-r); sale con 1 si un `assert` falla.
@@ -186,9 +193,14 @@ ghdl -r "${opts[@]}" "$tb" --assert-level=error --wave=build/wave.ghw
 **Qué hace:** `ghdl -i` y `ghdl -m <entidad>` (que analiza lo necesario), `ghdl --synth` y Yosys, como en [la ficha del esquema](#ghdl-synth). Deja
 `build/<entidad>.svg` en la carpeta.
 
+Desde la raíz, carpeta y entidad; dentro de la carpeta, solo la entidad:
+
 ```bash
-# Carpeta y entidad que quieres ver
 scripts/esquema.sh ejercicios/M01-01-simular-sin-placa puerta_and
+```
+
+```bash
+esquema.sh puerta_and
 ```
 
 <a id="placa-sh"></a>
@@ -198,9 +210,16 @@ scripts/esquema.sh ejercicios/M01-01-simular-sin-placa puerta_and
 lo analiza y elabora con `ghdl -i` y `ghdl -m`, genera su esquema con Yosys y lo simula «en vivo» conectado
 por VPI a un programa del curso (`tools/placa/placa.py`, con cocotb) que sirve una página en el puerto **8080**.
 
+Desde la raíz del repositorio, con la carpeta (debe tener `placa.yaml`):
+
 ```bash
-# Desde la raíz del repositorio; la carpeta debe tener placa.yaml
 scripts/placa.sh ejercicios/M01-01-simular-sin-placa
+```
+
+Dentro de la carpeta, sin ruta:
+
+```bash
+placa.sh
 ```
 
 - **Necesita:** `placa.yaml` en la carpeta y el puerto 8080 libre.

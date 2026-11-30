@@ -490,9 +490,15 @@ arquitectura, evita sorpresas.
 Predice antes de ejecutar: si cambias `or` por `and` en el acarreo del sumador completo
 (`cout <= c1 and c2;`), ¿qué testbenches fallan?
 
+Con el cambio guardado en `sumador_completo.vhd`, registra los ficheros:
+
 ```bash
-# Con el cambio guardado en sumador_completo.vhd: los tres testbenches, de abajo arriba
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+Lanza los tres testbenches, de abajo arriba:
+
+```bash
 for tb in semisumador_tb sumador_completo_tb sumador_tresbits_tb; do
   echo "== $tb"
   ghdl -m --std=08 --workdir=build $tb > /dev/null && ghdl -r --std=08 --workdir=build $tb --assert-level=error

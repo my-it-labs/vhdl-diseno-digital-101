@@ -19,10 +19,15 @@ cómo funciona, cómo debe ser, cómo se detectan sus debilidades y cómo se mej
   entregan), un esqueleto mínimo de testbench `paridad8_tb.vhd` que tú completas y `placa.yaml`.
 - En `solucion/` están el testbench completo y el diseño corregido: no los abras hasta el final.
 
+Desde la raíz del repositorio: deja la carpeta como viene en el curso.
+
 ```bash
-# Desde la raíz del repositorio: deja la carpeta como viene en el curso
 git checkout -- ejercicios/M06-03-testbench-de-un-diseno-ajeno
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M06-03-testbench-de-un-diseno-ajeno
 ```
 
@@ -90,13 +95,27 @@ entidad sin puertos, las señales, la [instancia](../glosario/07-buenas-practica
 donde irá tu código: `-- DECLARACIONES: …` (procedimientos, funciones y [variables](../glosario/03-combinacional.md#variable), antes del `begin` del
 proceso) y `-- CASOS: …` (los casos, después del `begin`). Simúlalo sin tocar nada.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# El diseño primero, el testbench después
+```
+
+El diseño primero, el testbench después:
+
+```bash
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+Elabora `paridad8_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -144,10 +163,17 @@ Después, los tres ejemplos de la especificación. Pégalos debajo de la línea 
     probar("00011000", '1');    -- 2 unos
 ```
 
+Reanaliza el testbench (el diseño no ha cambiado, pero no pasa nada por repetirlo) y simula:
+
 ```bash
-# Reanaliza el testbench (el diseño no ha cambiado, pero no pasa nada por repetirlo) y simula
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -181,10 +207,17 @@ tiene 1 uno, impar, así que `par = '0'`) y todos a 1 (8 unos, par). Pégalos de
     report "dirigidos: " & to_string(casos) & " casos";
 ```
 
+Reanaliza y simula:
+
 ```bash
-# Reanaliza y simula
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -242,17 +275,37 @@ Con `--assert-level=error` la simulación pararía otra vez en `10000000`, en la
 **diagnosticar** quieres ver todos los fallos: simula sin la opción, guarda la salida en un fichero y
 cuenta con `grep`.
 
+Reanaliza y elabora:
+
 ```bash
-# Reanaliza y elabora
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
-# Simula SIN --assert-level=error (para ver todos los fallos) y guarda la salida
+```
+
+Simula SIN `--assert-level=error` (para ver todos los fallos) y guarda la salida:
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb > build/salida.txt
-# ¿Cuántos fallos hay?
+```
+
+¿Cuántos fallos hay?
+
+```bash
 grep -c "assertion error" build/salida.txt
-# Los primeros fallos
+```
+
+Los primeros fallos:
+
+```bash
 grep "assertion error" build/salida.txt | head -6
-# ¿Cuántos fallos tienen d(7) = 0? (el byte empieza por 0)
+```
+
+¿Cuántos fallos tienen d(7) = 0? (el byte empieza por 0)
+
+```bash
 grep "assertion error" build/salida.txt | grep -c "d=0"
 ```
 
@@ -295,12 +348,19 @@ del barrido, justo antes del `wait for T;` final:
 ```
 
 Tu testbench ya está completo. Simúlalo como se simula para **garantizar**, contra el diseño tal como te lo
-entregaron:
+entregaron.
+
+Reanaliza y simula con `--assert-level=error`:
 
 ```bash
-# Reanaliza y simula con --assert-level=error
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -346,10 +406,17 @@ Arréglalo en el diseño (no en el testbench):
     for i in 0 to 7 loop        -- recorre los 8 bits de d
 ```
 
+Reanaliza el diseño corregido y el testbench, y simula:
+
 ```bash
-# Reanaliza el diseño corregido y el testbench, y simula
 ghdl -a --std=08 --workdir=build paridad8.vhd paridad8_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build paridad8_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build paridad8_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```

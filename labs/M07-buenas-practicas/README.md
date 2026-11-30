@@ -47,13 +47,28 @@ cuando el árbol tiene varios niveles se deja para el lab.
 **Paso 1 — El árbol de un diseño de un nivel.** Se analiza, se elabora y se simula la puerta AND pidiendo a
 GHDL que muestre la jerarquía.
 
+Desde la raíz del repositorio, la carpeta del ejercicio de M01:
+
 ```bash
-# Desde la raíz del repositorio, la carpeta del ejercicio de M01
 cd ejercicios/M01-01-simular-sin-placa
 mkdir -p build
+```
+
+Desde la raíz del repositorio, analiza `puerta_and.vhd` y `puerta_and_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
-# --disp-tree=inst: muestra el árbol de instancias antes de simular
+```
+
+`--disp-tree=inst`: muestra el árbol de instancias antes de simular.
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --disp-tree=inst --assert-level=error
 ```
 
@@ -107,11 +122,21 @@ completo, con varios problemas a la vez, se deja para el lab.
 **Paso 1 — Un proceso con una rama sin asignar.** Se escribe en una carpeta temporal un selector que copia
 `a` en `y` cuando `sel = '1'`… y no dice qué pasa cuando `sel = '0'`.
 
+Crea una carpeta temporal fuera del repositorio y entra en ella:
+
 ```bash
-# Carpeta temporal fuera del repositorio
 mkdir -p /tmp/demo-latch && cd /tmp/demo-latch
-# Crea elige.vhd con el selector
-cat > elige.vhd <<'FIN'
+```
+
+Crea el fichero `elige.vhd`:
+
+```bash
+code elige.vhd
+```
+
+Pega el selector y guarda:
+
+```vhdl
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -132,15 +157,25 @@ begin
     end if;
   end process;
 end architecture rtl;
-FIN
 ```
 
 **Paso 2 — Preguntar a la síntesis.**
 
+Crea la carpeta de trabajo `build/`:
+
 ```bash
-# Analiza y sintetiza el selector
 mkdir -p build
+```
+
+Analiza `elige.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build elige.vhd
+```
+
+Sintetiza `elige` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog elige > build/elige.v
 echo $?
 ```

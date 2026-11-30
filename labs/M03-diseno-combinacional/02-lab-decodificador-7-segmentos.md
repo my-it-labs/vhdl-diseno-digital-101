@@ -18,10 +18,15 @@ detectan sus debilidades y cómo se mejora.
 - Codespace del curso abierto, con la terminal en la raíz del repositorio.
 - Ejercicio: `ejercicios/M03-02-decodificador-7-segmentos/`, con `bcd7.vhd`, `bcd7_tb.vhd` y `placa.yaml`.
 
+Vuelve al estado de partida si has tocado algo:
+
 ```bash
-# Vuelve al estado de partida si has tocado algo
 git checkout -- ejercicios/M03-02-decodificador-7-segmentos
-# Entra en la carpeta
+```
+
+Entra en la carpeta:
+
+```bash
 cd ejercicios/M03-02-decodificador-7-segmentos
 ```
 
@@ -90,14 +95,27 @@ El comentario `abcdefg` encima de la columna ayuda a leer cada patrón: en el 1,
 
 ### 3 — Simular
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza el diseño y después el testbench  (ficha: ../comandos-lab.md#ghdl-a)
+```
+
+Analiza el diseño y después el testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build bcd7.vhd bcd7_tb.vhd
-# Elabora el testbench  (ficha: ../comandos-lab.md#ghdl-e)
+```
+
+Elabora el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build bcd7_tb
-# Simula y graba las ondas  (ficha: ../comandos-lab.md#ghdl-r)
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build bcd7_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -141,10 +159,17 @@ el segmento `d` (la «cola» de abajo):
     "0001100" when "1001",   -- 9: a b c f g   (sin la «cola» d)
 ```
 
+Reanaliza diseño y testbench, elabora y simula:
+
 ```bash
-# Reanaliza diseño y testbench, elabora y simula
 ghdl -a --std=08 --workdir=build bcd7.vhd bcd7_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build bcd7_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build bcd7_tb --assert-level=error
 echo $?
 ```
@@ -258,12 +283,28 @@ la tabla y otro después de `begin` para leerla. El testbench
 [`hex7_tb.vhd`](../../construye/M03-02-decodificador-7-segmentos/hex7_tb.vhd) prueba los 16 valores y
 dice cómo se ve cada uno (`«A»`, `«b»`…). Simulas sin tocar nada.
 
+Desde la raíz del repositorio:
+
 ```bash
-# Desde la raíz del repositorio
 cd construye/M03-02-decodificador-7-segmentos
 mkdir -p build
+```
+
+Analiza `hex7.vhd` y `hex7_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build hex7.vhd hex7_tb.vhd
+```
+
+Elabora `hex7_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build hex7_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build hex7_tb --assert-level=error --wave=build/wave.ghw
 ```
 

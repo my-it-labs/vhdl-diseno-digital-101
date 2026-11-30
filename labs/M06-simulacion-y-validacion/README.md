@@ -35,15 +35,30 @@ quieres comprobar y, si fallan, el mensaje se entiende a la primera. Cuando las 
 pocas, se pueden escribir todas a mano: eso ya es una prueba exhaustiva.
 
 **Demostración.** Las demos del módulo están en `ejercicios/M06-00-demos/`. El testbench del sumador completo
-escribe a mano las 8 filas de su [tabla de verdad](../glosario/01-diseno-digital.md#tabla-de-verdad) (3 entradas de 1 bit, 2³ = 8 casos):
+escribe a mano las 8 filas de su [tabla de verdad](../glosario/01-diseno-digital.md#tabla-de-verdad) (3 entradas de 1 bit, 2³ = 8 casos).
+
+Carpeta de las demos del módulo:
 
 ```bash
-# Carpeta de las demos del módulo
 cd ejercicios/M06-00-demos
 mkdir -p build
-# Analiza de abajo arriba y simula el testbench del sumador completo
+```
+
+Analiza `semisumador.vhd`, `sumador_completo.vhd` y `sumador_completo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -72,10 +87,21 @@ el siguiente y resta. `time / time` da un número entero.
 
 **Demostración.** `medir_reloj_tb.vhd` no tiene diseño: fabrica un [reloj](../glosario/04-secuencial.md#reloj) de 10 ns y mide su propio periodo.
 
+En la carpeta de las demos: analiza `medir_reloj_tb.vhd`.
+
 ```bash
-# En la carpeta de las demos: analiza, elabora y simula el testbench que mide el reloj
 ghdl -a --std=08 --workdir=build medir_reloj_tb.vhd
+```
+
+Elabora `medir_reloj_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build medir_reloj_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build medir_reloj_tb --assert-level=error
 echo $?
 ```
@@ -106,16 +132,28 @@ termina con código 0. Solo con `--assert-level=error` para y devuelve 1. La dif
 una integración continua ve el error.
 
 **Demostración.** En el sumador completo de las demos se cambia `cout <= c1 or c2;` por `cout <= c1 and c2;`
-y se simula dos veces, sin la opción y con ella:
+y se simula dos veces, sin la opción y con ella.
+
+En la carpeta de las demos, con el error metido en `sumador_completo.vhd`:
 
 ```bash
-# En la carpeta de las demos, con el error metido en sumador_completo.vhd
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
-# Sin --assert-level=error
+```
+
+Sin `--assert-level=error`:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb
 echo $?
-# Con --assert-level=error
+```
+
+Con `--assert-level=error`:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error
 echo $?
 ```

@@ -145,13 +145,17 @@ end architecture rtl;
 Analizar es comprobar la sintaxis y los tipos de cada fichero y guardar sus unidades en la librería
 `work`. Se analiza **de abajo arriba**: primero el diseño, después el testbench que lo usa.
 
+GHDL no crea la carpeta de trabajo: créala tú.
+
 ```bash
-# GHDL no crea la carpeta de trabajo: créala tú
 mkdir -p build
-# Analiza el diseño y luego el testbench (ficha: ../comandos-lab.md#ghdl-a)
+```
+
+Analiza el diseño y luego el testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd semisumador_tb.vhd
-# 0 = sin errores
-echo $?
+echo $?   # 0 = sin errores
 ```
 
 [Ficha de `ghdl -a`](../comandos-lab.md#ghdl-a)
@@ -335,10 +339,15 @@ entrada, igual que en un chip una entrada no puede sacar tensión. Borra esa lí
 Con el fichero ya correcto, analiza **solo** el diseño (como harías tras corregirlo) y elabora el
 testbench sin reanalizarlo.
 
+Vuelve a analizar solo el diseño:
+
 ```bash
-# Vuelve a analizar solo el diseño
 ghdl -a --std=08 --workdir=build semisumador.vhd
-# Intenta elaborar el testbench que se analizó con la versión anterior
+```
+
+Intenta elaborar el testbench que se analizó con la versión anterior:
+
+```bash
 ghdl -e --std=08 --workdir=build semisumador_tb
 echo $?
 ```
@@ -359,10 +368,15 @@ paso 5 (diseño y testbench, en ese orden) y el paso 7: vuelve a salir `0`.
 El testbench pasa: ya puedes jugar con el semisumador. Desde la **raíz del repositorio**, arranca la
 placa con este ejercicio.
 
+Vuelve a la raíz del repositorio:
+
 ```bash
-# Vuelve a la raíz del repositorio
 cd /workspaces/vhdl-diseno-digital-101
-# Monta el semisumador en la placa virtual (puerto 8080)
+```
+
+Monta el semisumador en la placa virtual (puerto 8080):
+
+```bash
 scripts/placa.sh ejercicios/M02-01-entity-y-architecture
 ```
 
@@ -402,13 +416,28 @@ anteriores no. Compruébalo: cambia `s    <= a xor b;` por `s    <= (a or b) and
 escrita como «alguno, pero no los dos»), y analiza solo el diseño con el estándar de 1993 y luego todo
 con el de 2008.
 
+Con VHDL-93: leer la salida cout está prohibido.
+
 ```bash
-# Con VHDL-93: leer la salida cout está prohibido
 ghdl -a --std=93 --workdir=build semisumador.vhd
 echo $?
-# Con VHDL-2008: se puede, y el testbench sigue pasando
+```
+
+Con VHDL-2008: se puede, y el testbench sigue pasando.
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd semisumador_tb.vhd
+```
+
+Elabora `semisumador_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build semisumador_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build semisumador_tb --assert-level=error
 echo $?
 ```
@@ -433,10 +462,21 @@ a dejar `s    <= a xor b;`.
 Cambia la XOR de la suma por una OR: `s    <= a or b;`. Antes de simular, **predice** qué caso de los
 cuatro va a fallar mirando la tabla del testbench.
 
+Reanaliza `semisumador.vhd` y `semisumador_tb.vhd`:
+
 ```bash
-# Reanaliza los dos ficheros, elabora y simula
 ghdl -a --std=08 --workdir=build semisumador.vhd semisumador_tb.vhd
+```
+
+Elabora `semisumador_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build semisumador_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build semisumador_tb --assert-level=error
 echo $?
 ```
@@ -460,12 +500,21 @@ Los pasos 5 y 13 muestran que el orden de análisis importa y que reanalizar a m
 obsoletas. GHDL tiene una forma de no preocuparse: **importar** todos los ficheros y dejar que
 **construya** lo que haga falta, en orden.
 
+Registra todos los .vhd de la carpeta en work (no analiza):
+
 ```bash
-# Registra todos los .vhd de la carpeta en work (no analiza)
 ghdl -i --std=08 --workdir=build *.vhd
-# Analiza lo necesario, en el orden correcto, y elabora
+```
+
+Analiza lo necesario, en el orden correcto, y elabora:
+
+```bash
 ghdl -m --std=08 --workdir=build semisumador_tb
-# Simula como siempre
+```
+
+Simula como siempre:
+
+```bash
 ghdl -r --std=08 --workdir=build semisumador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -521,13 +570,28 @@ ya está escrita en el esqueleto, porque es el contrato con el testbench; tú de
 [`construye/M02-01-entity-y-architecture/semirrestador.vhd`](../../construye/M02-01-entity-y-architecture/semirrestador.vhd):
 la entity completa y una architecture con dos huecos, sin ninguna sentencia. Lo simulas sin tocar nada.
 
+Entra en la carpeta de tu semirrestador:
+
 ```bash
-# Entra en la carpeta de tu semirrestador
 cd /workspaces/vhdl-diseno-digital-101/construye/M02-01-entity-y-architecture
 mkdir -p build
-# Analiza tu diseño y su testbench, elabora y simula
+```
+
+Analiza `semirrestador.vhd` y `semirrestador_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build semirrestador.vhd semirrestador_tb.vhd
+```
+
+Elabora `semirrestador_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build semirrestador_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build semirrestador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -657,12 +721,28 @@ En `semisumador_tb.vhd`, la línea del `dut`:
   dut: entity work.semisumador(puertas)  -- la entidad está en work porque se analizó antes
 ```
 
+Borra la librería `work` (`build/`):
+
 ```bash
-# Analiza desde cero, mira el catálogo y simula
 rm -rf build && mkdir -p build
+```
+
+Analiza `semisumador.vhd` y `semisumador_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd semisumador_tb.vhd
 grep architecture build/work-obj08.cf
+```
+
+Elabora `semisumador_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build semisumador_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build semisumador_tb --assert-level=error
 echo $?
 ```

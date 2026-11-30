@@ -19,10 +19,15 @@ ser, cómo se detectan sus debilidades y cómo se mejora.
   `registro4_tb.vhd` y `placa.yaml`.
 - Si has tocado ficheros de la carpeta en otro momento, vuelve al estado de partida:
 
+Deja la carpeta del ejercicio como en el repositorio:
+
 ```bash
-# Deja la carpeta del ejercicio como en el repositorio
 git checkout -- ejercicios/M04-01-registro
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M04-01-registro
 ```
 
@@ -101,17 +106,29 @@ Eso, en hardware, es un flip-flop.
 Analizas los dos ficheros (primero el diseño, después el testbench), elaboras el testbench y lo
 ejecutas.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza de abajo arriba: el diseño y después el testbench (ficha: ghdl -a)
+```
+
+Analiza de abajo arriba: el diseño y después el testbench.
+
+```bash
 ghdl -a --std=08 --workdir=build registro4.vhd registro4_tb.vhd
-# Elabora el testbench (ficha: ghdl -e)
+```
+
+Elabora el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build registro4_tb
-# Simula, para si un assert falla y graba las ondas (ficha: ghdl -r)
+```
+
+Simula, para si un assert falla y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build registro4_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien
-echo $?
+echo $?   # 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -150,10 +167,21 @@ línea del reloj:
   signal clk : std_logic;                     -- SIN valor inicial
 ```
 
+Analiza `registro4.vhd` y `registro4_tb.vhd`:
+
 ```bash
-# Vuelve a analizar el testbench, elabora y simula
 ghdl -a --std=08 --workdir=build registro4.vhd registro4_tb.vhd
+```
+
+Elabora `registro4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build registro4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build registro4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -192,10 +220,17 @@ En `registro4.vhd`, sustituye el proceso por esta versión sin el `if rising_edg
   end process registro;
 ```
 
+Reanaliza el diseño y el testbench, elabora y simula:
+
 ```bash
-# Reanaliza el diseño y el testbench, elabora y simula
 ghdl -a --std=08 --workdir=build registro4.vhd registro4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build registro4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build registro4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -240,10 +275,17 @@ el proceso por este:
   end process registro;
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build registro4.vhd registro4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build registro4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build registro4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -305,14 +347,28 @@ garantiza.
 
 Opcional: mira qué circuito sale del proceso. La [síntesis](../glosario/02-lenguaje-vhdl.md#sintesis) necesita el diseño analizado.
 
+En la carpeta del ejercicio:
+
 ```bash
-# En la carpeta del ejercicio
 cd ejercicios/M04-01-registro
-# Analiza el diseño, sintetiza a Verilog y dibuja el esquema (ficha: ghdl --synth)
+```
+
+Analiza `registro4.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build registro4.vhd
+```
+
+Sintetiza `registro4` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog registro4 > build/registro4.v
 yosys -q -p "read_verilog build/registro4.v; proc; opt; clean -purge; show -format svg -prefix build/registro4 registro4"
-# Lo que ha escrito la síntesis
+```
+
+Lo que ha escrito la síntesis:
+
+```bash
 cat build/registro4.v
 ```
 
@@ -363,11 +419,15 @@ Simula con `signal clk : std_logic;` y busca el mensaje final.
 ## Investiga
 
 ¿Qué circuito sale de las dos versiones rotas de los pasos 6 y 7? La síntesis no mira la lista de
-sensibilidad: mira el código. Aplica otra vez el cambio del paso 6 y sintetiza:
+sensibilidad: mira el código. Aplica otra vez el cambio del paso 6 y sintetiza.
+
+Sintetiza la versión sin rising_edge (paso 6):
 
 ```bash
-# Sintetiza la versión sin rising_edge (paso 6)
 ghdl -a --std=08 --workdir=build registro4.vhd
+```
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog registro4 > build/registro4.v
 ```
 
@@ -433,13 +493,28 @@ El testbench [`desplazamiento4_tb.vhd`](../../construye/M04-01-registro/desplaza
 la secuencia 1, 0, 1, 1, 0 después de un reset y espera `0001`, `0010`, `0101`, `1011`, `0110`.
 Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio, entra en la carpeta de la pieza:
+
 ```bash
-# Desde la raíz del repositorio, entra en la carpeta de la pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M04-01-registro
 mkdir -p build
-# Analiza tu fichero y el testbench, elabora y simula
+```
+
+Analiza `desplazamiento4.vhd` y `desplazamiento4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build desplazamiento4.vhd desplazamiento4_tb.vhd
+```
+
+Elabora `desplazamiento4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build desplazamiento4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build desplazamiento4_tb --assert-level=error --wave=build/wave.ghw
 ```
 

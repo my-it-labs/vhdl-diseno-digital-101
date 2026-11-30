@@ -44,11 +44,21 @@ flancos. El [testbench](../glosario/01-diseno-digital.md#testbench) [`ffd_tb.vhd
 en mitad del ciclo (en 10, 12 y 13 ns, entre los flancos de 5 y 15 ns) e informa 1 ns después de cada
 flanco.
 
+Analiza `ffd.vhd` y `ffd_tb.vhd`:
+
 ```bash
-# Analiza el flip-flop y su testbench, elabora y simula
-# (fichas: ../comandos-lab.md#ghdl-a, #ghdl-e, #ghdl-r)
 ghdl -a --std=08 --workdir=build ffd.vhd ffd_tb.vhd
+```
+
+Elabora `ffd_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build ffd_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build ffd_tb --assert-level=error --wave=build/ffd.ghw
 echo $?
 ```
@@ -86,10 +96,21 @@ hace 0, 1, 0, 1…
 **Qué se demuestra:** que un flip-flop realimentado ya cuenta, y que su salida va a la mitad de
 frecuencia que el reloj. Diseño: [`conmuta.vhd`](../../ejercicios/M04-00-reloj-y-flip-flops/conmuta.vhd).
 
+Analiza `conmuta.vhd` y `conmuta_tb.vhd`:
+
 ```bash
-# El contador de 1 bit: analiza, elabora y simula
 ghdl -a --std=08 --workdir=build conmuta.vhd conmuta_tb.vhd
+```
+
+Elabora `conmuta_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build conmuta_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build conmuta_tb --assert-level=error --wave=build/conmuta.ghw
 echo $?
 ```
@@ -123,10 +144,21 @@ Para que algo dure un tiempo, se **cuentan ciclos**. Un **prescaler** cuenta de 
 **Qué se demuestra:** el prescaler de [`prescaler.vhd`](../../ejercicios/M04-00-reloj-y-flip-flops/prescaler.vhd)
 con `N = 5` y un reloj de 50 MHz (20 ns). El testbench mide cada tick con `now`.
 
+Analiza `prescaler.vhd` y `prescaler_tb.vhd`:
+
 ```bash
-# El prescaler: analiza, elabora y simula
 ghdl -a --std=08 --workdir=build prescaler.vhd prescaler_tb.vhd
+```
+
+Elabora `prescaler_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build prescaler_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build prescaler_tb --assert-level=error --wave=build/prescaler.ghw
 echo $?
 ```

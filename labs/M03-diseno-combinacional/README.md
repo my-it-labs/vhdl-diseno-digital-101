@@ -36,11 +36,22 @@ el lab el de 4 entradas y la comparación entre las dos formas.
   y <= b when s = '1' else a;  -- el «ternario» de VHDL
 ```
 
+Entra en `ejercicios/M03-00-demos` y crea la carpeta de trabajo `build/`:
+
 ```bash
-# Analiza el diseño y sintetízalo a Verilog
 cd ejercicios/M03-00-demos
 mkdir -p build
+```
+
+Analiza `mux2.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build mux2.vhd
+```
+
+Sintetiza `mux2` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog mux2
 ```
 
@@ -82,11 +93,27 @@ testbench. Se deja para el lab el [display](../glosario/03-combinacional.md#disp
     "1000" when others;
 ```
 
+Crea la carpeta de trabajo `build/`:
+
 ```bash
-# En ejercicios/M03-00-demos: analiza, elabora y simula
 mkdir -p build
+```
+
+Analiza `dec2a4.vhd` y `dec2a4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build dec2a4.vhd dec2a4_tb.vhd
+```
+
+Elabora `dec2a4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build dec2a4_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build dec2a4_tb --assert-level=error
 echo $?
 ```
@@ -131,10 +158,21 @@ al principio, toda salida tiene valor en todos los caminos.
   end process comparar;
 ```
 
+Crea la carpeta de trabajo `build/`:
+
 ```bash
-# En ejercicios/M03-00-demos: analiza y sintetiza
 mkdir -p build
+```
+
+Analiza `igual4.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build igual4.vhd
+```
+
+Sintetiza `igual4` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog igual4
 ```
 

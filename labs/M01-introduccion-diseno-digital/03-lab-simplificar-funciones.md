@@ -171,9 +171,15 @@ ghdl -a --std=08 --workdir=build mayoria_canonica.vhd mayoria_simple.vhd mayoria
 
 ### 6 — Elaborar y simular
 
+Elabora `mayoria_tb`:
+
 ```bash
-# Elabora y simula; el código de salida dice si las dos versiones cumplen la tabla
 ghdl -e --std=08 --workdir=build mayoria_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build mayoria_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -202,13 +208,18 @@ y `m_simple` son **la misma onda**: a 0 de 0 a 30 ns, a 1 de 30 a 40 ns (fila 01
 
 ### 8 — Sintetizar las dos versiones
 
-Mira qué circuito sale de cada una. Primero, la netlist de la simplificada:
+Mira qué circuito sale de cada una. Primero, la netlist de la simplificada.
+
+Netlist de las dos versiones:
 
 ```bash
-# Netlist de las dos versiones
 ghdl --synth --std=08 --workdir=build --out=verilog mayoria_canonica > build/mayoria_canonica.v
 ghdl --synth --std=08 --workdir=build --out=verilog mayoria_simple > build/mayoria_simple.v
-# Muestra la de la versión simplificada
+```
+
+Muestra la de la versión simplificada:
+
+```bash
 cat build/mayoria_simple.v
 ```
 
@@ -248,11 +259,16 @@ abre el fichero y verás catorce `assign`, con sus `~a`, `~b` y `~c`.
 
 Yosys puede dibujar cada versión y, además, contar sus celdas con `stat`.
 
+Dibuja los dos esquemas (`build/mayoria_canonica.svg` y `build/mayoria_simple.svg`):
+
 ```bash
-# Dibuja los dos esquemas (build/mayoria_canonica.svg y build/mayoria_simple.svg)
 yosys -q -p "read_verilog build/mayoria_canonica.v; proc; opt; clean -purge; show -format svg -prefix build/mayoria_canonica mayoria_canonica"
 yosys -q -p "read_verilog build/mayoria_simple.v; proc; opt; clean -purge; show -format svg -prefix build/mayoria_simple mayoria_simple"
-# Cuenta las celdas de cada una tras la misma optimización
+```
+
+Cuenta las celdas de cada una tras la misma optimización:
+
+```bash
 yosys -q -p "read_verilog build/mayoria_canonica.v; proc; opt; clean -purge; tee -o /dev/stdout stat" | grep -A3 "Number of cells"
 yosys -q -p "read_verilog build/mayoria_simple.v; proc; opt; clean -purge; tee -o /dev/stdout stat" | grep -A3 "Number of cells"
 ```
@@ -289,12 +305,23 @@ El error típico al simplificar a mano es dejarse un grupo. En `mayoria_simple.v
   m <= (a and b) or (b and c);        -- ROTO a propósito: falta el grupo ac
 ```
 
-Simula primero **sin** `--assert-level=error`, para ver todos los mensajes:
+Simula primero **sin** `--assert-level=error`, para ver todos los mensajes.
+
+Reanaliza `mayoria_canonica.vhd`, `mayoria_simple.vhd` y `mayoria_tb.vhd`:
 
 ```bash
-# Reanaliza, elabora y simula sin parar en el primer fallo
 ghdl -a --std=08 --workdir=build mayoria_canonica.vhd mayoria_simple.vhd mayoria_tb.vhd
+```
+
+Elabora `mayoria_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build mayoria_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build mayoria_tb
 ```
 
@@ -446,10 +473,21 @@ Pregúntale tú a Yosys: ¿cuántas LUT necesita la canónica si la reescribes c
 Quita el grupo `bc` en lugar del `ac`: `m <= (a and b) or (a and c);`. Antes de simular, mira el mapa del
 paso 4 y predice qué fila fallará y a qué instante (cada fila dura 10 ns y se comprueba al final de su tramo).
 
+Reanaliza `mayoria_canonica.vhd`, `mayoria_simple.vhd` y `mayoria_tb.vhd`:
+
 ```bash
-# Reanaliza, elabora y simula sin parar en el primer fallo
 ghdl -a --std=08 --workdir=build mayoria_canonica.vhd mayoria_simple.vhd mayoria_tb.vhd
+```
+
+Elabora `mayoria_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build mayoria_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build mayoria_tb
 ```
 
@@ -492,13 +530,28 @@ testbench `funcion4_tb.vhd` tiene la tabla de 16 filas como constante y comprueb
 la entity completa (`a`, `b`, `c`, `d`, `f_canonica`, `f_simple`), la [architecture](../glosario/02-lenguaje-vhdl.md#architecture) vacía y un hueco por
 forma. Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio: entra en la carpeta de tu pieza; crea la carpeta de trabajo `build/`.
+
 ```bash
-# Desde la raíz del repositorio: entra en la carpeta de tu pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M01-03-simplificar-funciones
-# Analiza tu diseño y su testbench, elabora y simula
 mkdir -p build
+```
+
+Analiza `funcion4.vhd` y `funcion4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build funcion4.vhd funcion4_tb.vhd
+```
+
+Elabora `funcion4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build funcion4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build funcion4_tb --assert-level=error --wave=build/wave.ghw
 ```
 

@@ -39,11 +39,17 @@ proyecto/
 [GHDL](../glosario/01-diseno-digital.md#ghdl) analiza fichero a fichero y guarda cada unidad en la [librería](../glosario/01-diseno-digital.md#libreria-work) `work` (`build/work-obj08.cf`). Una
 instancia `entity work.semisumador` solo funciona si `semisumador` **ya está analizado**: `work` es un
 catálogo de lo analizado, no una carpeta donde se busque. Por eso se analiza **de abajo arriba** (lo que no
-depende de nadie primero; el testbench al final), o se deja que la herramienta calcule el orden:
+depende de nadie primero; el testbench al final), o se deja que la herramienta calcule el orden.
+
+Registra todos los ficheros y deja que -m analice en orden lo que necesita el testbench:
 
 ```bash
-# Registra todos los ficheros y deja que -m analice en orden lo que necesita el testbench
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+Analiza lo que haga falta, en orden, y elabora `sumador_tresbits_tb`:
+
+```bash
 ghdl -m --std=08 --workdir=build sumador_tresbits_tb
 ```
 
@@ -232,12 +238,17 @@ del bloque.
 
 Una **[regresión](../glosario/07-buenas-practicas.md#regresion)** es volver a pasar todas las pruebas después de un cambio para ver que lo que funcionaba
 sigue funcionando. En el curso, cada ejercicio tiene su testbench y `scripts/probar-curso.sh` los pasa
-todos:
+todos.
+
+Todos los ejercicios del curso (o: make test).
 
 ```bash
-# Todos los ejercicios del curso (o: make test)
 scripts/probar-curso.sh
-# Solo los de un módulo
+```
+
+Solo los de un módulo:
+
+```bash
 scripts/probar-curso.sh M07
 ```
 

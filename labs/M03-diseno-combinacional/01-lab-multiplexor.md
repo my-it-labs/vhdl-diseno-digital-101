@@ -20,10 +20,15 @@ cómo se detectan sus debilidades y cómo se mejora.
 - Ejercicio: `ejercicios/M03-01-multiplexor/`, con `mux4.vhd`, `mux4_sel.vhd`, `mux4_tb.vhd` y `placa.yaml`.
 - Si has tocado los ficheros en otro intento, vuelve al estado de partida:
 
+Deshace tus cambios en la carpeta del ejercicio:
+
 ```bash
-# Deshace tus cambios en la carpeta del ejercicio
 git checkout -- ejercicios/M03-01-multiplexor
-# Entra en la carpeta
+```
+
+Entra en la carpeta:
+
+```bash
 cd ejercicios/M03-01-multiplexor
 ```
 
@@ -116,17 +121,29 @@ El último `else` y el `when others` no sobran: `sel` es `std_logic_vector` y ca
 Compila los tres ficheros de abajo arriba (primero los diseños, al final el testbench), elabora el
 testbench y simúlalo.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza: los dos diseños y después el testbench que los usa  (ficha: ../comandos-lab.md#ghdl-a)
+```
+
+Analiza: los dos diseños y después el testbench que los usa.
+
+```bash
 ghdl -a --std=08 --workdir=build mux4.vhd mux4_sel.vhd mux4_tb.vhd
-# Elabora el testbench (la entidad, no el fichero)  (ficha: ../comandos-lab.md#ghdl-e)
+```
+
+Elabora el testbench (la entidad, no el fichero):
+
+```bash
 ghdl -e --std=08 --workdir=build mux4_tb
-# Simula, para con error si un assert falla y graba las ondas  (ficha: ../comandos-lab.md#ghdl-r)
+```
+
+Simula, para con error si un assert falla y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build mux4_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien
-echo $?
+echo $?   # 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -166,14 +183,23 @@ code build/wave.ghw
 El testbench dice que se comportan igual. ¿Son el mismo circuito? Sintetiza cada entidad a Verilog
 con [GHDL](../glosario/01-diseno-digital.md#ghdl) y dibújala con Yosys ([ficha](../comandos-lab.md#ghdl-synth)).
 
+Sintetiza las dos entidades a Verilog (el diseño ya está analizado en `build/`):
+
 ```bash
-# Sintetiza las dos entidades a Verilog (el diseño ya está analizado en build/)
 ghdl --synth --std=08 --workdir=build --out=verilog mux4 > build/mux4.v
 ghdl --synth --std=08 --workdir=build --out=verilog mux4_sel > build/mux4_sel.v
-# Dibuja cada una: deja build/mux4.svg y build/mux4_sel.svg
+```
+
+Dibuja cada una: deja `build/mux4.svg` y `build/mux4_sel.svg`.
+
+```bash
 yosys -q -p "read_verilog build/mux4.v; proc; opt; clean -purge; show -format svg -prefix build/mux4 mux4"
 yosys -q -p "read_verilog build/mux4_sel.v; proc; opt; clean -purge; show -format svg -prefix build/mux4_sel mux4_sel"
-# Mira el Verilog de la versión when ... else
+```
+
+Mira el Verilog de la versión when ... else:
+
+```bash
 cat build/mux4.v
 ```
 
@@ -282,10 +308,17 @@ Ahora en `mux4.vhd`. Borra el último `else` y la línea `d;`, de modo que la as
 
 Analiza todo de nuevo y simula.
 
+Reanaliza los tres ficheros (si analizas solo el diseño, el testbench queda obsoleto):
+
 ```bash
-# Reanaliza los tres ficheros (si analizas solo el diseño, el testbench queda obsoleto)
 ghdl -a --std=08 --workdir=build mux4.vhd mux4_sel.vhd mux4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build mux4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build mux4_tb --assert-level=error
 echo $?
 ```
@@ -403,12 +436,23 @@ Cambia `when others` por `when "11"` en `mux4_sel.vhd` y analiza.
 `mux4.vhd` al revés (`d when sel = "11" else c when sel = "10" else b when sel = "01" else a;`), ¿el
 testbench sigue pasando? ¿Cambia el circuito?
 
+En `ejercicios/M03-01-multiplexor`, con `mux4.vhd` en orden inverso:
+
 ```bash
-# En ejercicios/M03-01-multiplexor, con mux4.vhd en orden inverso
 ghdl -a --std=08 --workdir=build mux4.vhd mux4_sel.vhd mux4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build mux4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build mux4_tb --assert-level=error
-# El Verilog: qué compara cada mux
+```
+
+El Verilog: qué compara cada mux.
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog mux4 | grep assign
 ```
 
@@ -459,12 +503,28 @@ cuatro huecos: uno en la zona de declaraciones (antes de `begin`) y tres despué
 [`alu4_tb.vhd`](../../construye/M03-01-multiplexor/alu4_tb.vhd) es la especificación: 11 casos, con el
 acarreo de `15 + 1` y la resta `3 - 5 = 30`. Simulas sin tocar nada.
 
+Desde la raíz del repositorio:
+
 ```bash
-# Desde la raíz del repositorio
 cd construye/M03-01-multiplexor
 mkdir -p build
+```
+
+Analiza `alu4.vhd` y `alu4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build alu4.vhd alu4_tb.vhd
+```
+
+Elabora `alu4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build alu4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build alu4_tb --assert-level=error --wave=build/wave.ghw
 ```
 

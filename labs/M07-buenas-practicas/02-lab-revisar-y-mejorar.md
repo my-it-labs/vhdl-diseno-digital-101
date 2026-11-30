@@ -27,10 +27,15 @@ cómo debe ser, cómo se detectan sus debilidades y cómo se mejora.
 
 - Si has tocado ficheros de la carpeta, vuelve al estado de partida:
 
+Deja la carpeta del ejercicio como en el repositorio:
+
 ```bash
-# Deja la carpeta del ejercicio como en el repositorio
 git checkout -- ejercicios/M07-02-revisar-y-mejorar
-# Borra los ficheros nuevos que hayas creado en ella (base_tiempos.vhd, base_tiempos_tb.vhd)
+```
+
+Borra los ficheros nuevos que hayas creado en ella (`base_tiempos.vhd`, `base_tiempos_tb.vhd`):
+
+```bash
 git clean -f ejercicios/M07-02-revisar-y-mejorar
 ```
 
@@ -105,14 +110,27 @@ adivina qué es cada patilla. Lo de dentro hay que deducirlo leyendo.
 
 Comprueba que el diseño cumple su testbench tal como te lo dan.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza el diseño y su testbench
+```
+
+Analiza el diseño y su testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build avisador.vhd avisador_tb.vhd
-# Elabora el testbench
+```
+
+Elabora el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build avisador_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -211,10 +229,21 @@ cuenta por encima de 15, uno dice `0` y el otro `1`. Escribe el caso en el testb
 A partir de aquí, la **regresión** de cada cambio es este bloque: registra los ficheros, analiza lo que
 haya cambiado y simula.
 
+Registra los ficheros en `work`:
+
 ```bash
-# Regresión: registra los .vhd, analiza lo que haya cambiado y simula el testbench
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+Analiza lo que haga falta, en orden, y elabora `avisador_tb`:
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -242,10 +271,15 @@ falla: es la especificación, así que se arregla el diseño, no el test.
 
 Con el diseño heredado, en la placa «parece que va»… hasta que apagas la habilitación.
 
+Vuelve a la raíz del repositorio:
+
 ```bash
-# Vuelve a la raíz del repositorio
 cd /workspaces/vhdl-diseno-digital-101
-# Monta el avisador heredado en la placa virtual (puerto 8080)
+```
+
+Monta el avisador heredado en la placa virtual (puerto 8080):
+
+```bash
 scripts/placa.sh ejercicios/M07-02-revisar-y-mejorar
 ```
 
@@ -280,13 +314,24 @@ proceso queda así:
   end process;
 ```
 
+Regresión:
+
 ```bash
-# Regresión
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
-# ¿Qué dice ahora la síntesis?
+```
+
+¿Qué dice ahora la síntesis?
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog avisador > build/avisador.v
 echo $?
 ```
@@ -342,16 +387,31 @@ proceso entero por una [asignación concurrente](../glosario/02-lenguaje-vhdl.md
   tmp <= '1' when x2 >= 15 else '0';
 ```
 
+Regresión:
+
 ```bash
-# Regresión
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
-# La síntesis, ya sin errores
+```
+
+La síntesis, ya sin errores:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog avisador > build/avisador.v
 echo $?
-# Celdas del circuito
+```
+
+Celdas del circuito:
+
+```bash
 yosys -p "read_verilog build/avisador.v; proc; opt; clean -purge; stat" | sed -n '/Number of cells/,/sdffe/p'
 ```
 
@@ -450,11 +510,15 @@ begin
 end architecture rtl;
 ```
 
-Lanza la regresión **sin tocar el testbench**:
+Lanza la regresión **sin tocar el testbench**.
+
+Regresión:
 
 ```bash
-# Regresión
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
 echo $?
 ```
@@ -485,10 +549,17 @@ Cambia solo la línea 25 de `avisador_tb.vhd`, la parte izquierda de cada `=>`:
     port map (clk => clk, rst => rst, en => en, cuenta => cuenta, aviso => aviso);
 ```
 
+Regresión:
+
 ```bash
-# Regresión
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -535,10 +606,17 @@ Y en la arquitectura, cambia cada número por su generic:
 | `if cuenta_r = 20 then` | `if cuenta_r = CUENTA_MAX then` |
 | `por_encima <= '1' when cuenta_r >= 15 else '0';` | `por_encima <= '1' when cuenta_r >= UMBRAL else '0';` |
 
+Regresión:
+
 ```bash
-# Regresión
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -612,15 +690,28 @@ end architecture rtl;
 ```
 
 El `assert` de arriba no es de un testbench: forma parte del diseño y comprueba un **supuesto** al
-elaborar (que `CUENTA_MAX` cabe en los 5 bits de `cuenta`). Lanza la regresión de las **dos** piezas:
+elaborar (que `CUENTA_MAX` cabe en los 5 bits de `cuenta`). Lanza la regresión de las **dos** piezas.
+
+Regresión: el avisador y la base de tiempos, cada uno con su testbench.
 
 ```bash
-# Regresión: el avisador y la base de tiempos, cada uno con su testbench
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+```bash
 ghdl -m --std=08 --workdir=build avisador_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build avisador_tb --assert-level=error --wave=build/wave.ghw
 echo $?
+```
+
+```bash
 ghdl -m --std=08 --workdir=build base_tiempos_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build base_tiempos_tb --assert-level=error
 echo $?
 ```
@@ -730,12 +821,17 @@ Con `ghdl -m` (la regresión) no pasa: busca el orden solo. La cabecera es para 
 
 Has cambiado el diseño seis veces y has lanzado la regresión después de cada cambio. El curso trae esa
 misma idea para todos los ejercicios a la vez: cada testbench de `ejercicios/` tiene que pasar (también con
-`solucion/` copiada encima). Lánzala desde la raíz para este ejercicio:
+`solucion/` copiada encima). Lánzala desde la raíz para este ejercicio.
+
+Vuelve a la raíz del repositorio:
 
 ```bash
-# Vuelve a la raíz del repositorio
 cd /workspaces/vhdl-diseno-digital-101
-# Prueba los ejercicios cuyo nombre contiene M07-02
+```
+
+Prueba los ejercicios cuyo nombre contiene M07-02:
+
+```bash
 scripts/probar-curso.sh M07-02
 ```
 
@@ -758,10 +854,15 @@ cada commit.
 Al cambiar los puertos (paso 10), `placa.yaml` también se quedó viejo: usa `r`, `e`, `q` y `s`. Copia el de
 la solución, que usa los nombres nuevos, y monta la placa.
 
+`placa.yaml` con los puertos nuevos (rst, en, cuenta, aviso):
+
 ```bash
-# placa.yaml con los puertos nuevos (rst, en, cuenta, aviso)
 cp ejercicios/M07-02-revisar-y-mejorar/solucion/placa.yaml ejercicios/M07-02-revisar-y-mejorar/
-# Monta el avisador mejorado en la placa virtual
+```
+
+Monta el avisador mejorado en la placa virtual:
+
+```bash
 scripts/placa.sh ejercicios/M07-02-revisar-y-mejorar
 ```
 

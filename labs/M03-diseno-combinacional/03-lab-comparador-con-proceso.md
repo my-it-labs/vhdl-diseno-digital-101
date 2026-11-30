@@ -18,10 +18,15 @@ debe ser, cómo se detectan sus debilidades y cómo se mejora.
 - Codespace del curso abierto, con la terminal en la raíz del repositorio.
 - Ejercicio: `ejercicios/M03-03-comparador-con-proceso/`, con `comparador4.vhd`, `comparador4_tb.vhd` y `placa.yaml`.
 
+Vuelve al estado de partida si has tocado algo:
+
 ```bash
-# Vuelve al estado de partida si has tocado algo
 git checkout -- ejercicios/M03-03-comparador-con-proceso
-# Entra en la carpeta
+```
+
+Entra en la carpeta:
+
+```bash
 cd ejercicios/M03-03-comparador-con-proceso
 ```
 
@@ -91,14 +96,27 @@ un proceso, las señales no cambian hasta que el proceso termina, y entonces cad
 
 ### 3 — Simular
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza el diseño y el testbench  (ficha: ../comandos-lab.md#ghdl-a)
+```
+
+Analiza el diseño y el testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
-# Elabora  (ficha: ../comandos-lab.md#ghdl-e)
+```
+
+Elabora:
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
-# Simula los 256 casos  (ficha: ../comandos-lab.md#ghdl-r)
+```
+
+Simula los 256 casos:
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -178,12 +196,19 @@ Ahora la trampa real. Quita los valores por defecto y haz que cada rama asigne �
     end if;
 ```
 
-Primero, la simulación:
+Primero, la simulación.
+
+Reanaliza diseño y testbench, elabora y simula:
 
 ```bash
-# Reanaliza diseño y testbench, elabora y simula
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error
 echo $?
 ```
@@ -271,13 +296,20 @@ vez**. Pon `a = 3` (luce `menor`) y vuelve a `a = 6`: ahora solo `mayor`. **La m
 `b = 5`, da dos salidas distintas según lo que había antes**: eso es memoria, y un comparador no debería
 tenerla. Para con `Ctrl+C`.
 
-Arregla el diseño (vuelve a poner los valores por defecto) y comprueba que la síntesis no protesta:
+Arregla el diseño (vuelve a poner los valores por defecto) y comprueba que la síntesis no protesta.
+
+Vuelve al diseño original y sintetiza (sin mensajes = sin latch):
 
 ```bash
-# Vuelve al diseño original y sintetiza (sin mensajes = sin latch)
 git checkout -- ejercicios/M03-03-comparador-con-proceso/comparador4.vhd
 cd ejercicios/M03-03-comparador-con-proceso
+```
+
+```bash
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog comparador4 > build/comparador4.v
 echo $?
 ```
@@ -297,11 +329,18 @@ Con el diseño ya correcto, cambia la cabecera del proceso `process(all)` por `p
   comparar: process(a)            -- lista incompleta: falta b
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
 echo $?
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error
 echo $?
 ```
@@ -379,10 +418,17 @@ testbench: `b` por fuera y `a` por dentro.
       for i in 0 to 15 loop    -- y a por dentro
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error
 ```
 
@@ -402,13 +448,23 @@ probando **secuencias**, no solo valores.
 ## Mejora
 
 **Un testbench que no dependa del orden.** Deja los bucles intercambiados en el testbench (es más
-estricto) y comprueba que el diseño original sigue pasando:
+estricto) y comprueba que el diseño original sigue pasando.
+
+Con el diseño original y los bucles intercambiados:
 
 ```bash
-# Con el diseño original y los bucles intercambiados
 git checkout -- comparador4.vhd
+```
+
+```bash
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error
 ```
 
@@ -447,12 +503,28 @@ testbench [`prioridad4_tb.vhd`](../../construye/M03-03-comparador-con-proceso/pr
 las 16 combinaciones de `r` contra un modelo de referencia (recorre los bits y se queda con el `'1'` más
 alto). Simulas sin tocar nada.
 
+Desde la raíz del repositorio:
+
 ```bash
-# Desde la raíz del repositorio
 cd construye/M03-03-comparador-con-proceso
 mkdir -p build
+```
+
+Analiza `prioridad4.vhd` y `prioridad4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build prioridad4.vhd prioridad4_tb.vhd
+```
+
+Elabora `prioridad4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build prioridad4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build prioridad4_tb --assert-level=error --wave=build/wave.ghw
 ```
 
@@ -538,11 +610,21 @@ trae su `placa.yaml`: `scripts/placa.sh construye/M03-03-comparador-con-proceso`
 **Qué ocurre:** predice qué dirán la simulación y la síntesis. Borra las dos asignaciones del paso 2,
 simula y después sintetiza.
 
+Simula y sintetiza tu versión sin valores por defecto:
+
 ```bash
-# Simula y sintetiza tu versión sin valores por defecto
 ghdl -a --std=08 --workdir=build prioridad4.vhd prioridad4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build prioridad4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build prioridad4_tb --assert-level=error
+```
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog prioridad4 > build/prioridad4.v
 ```
 
@@ -642,12 +724,22 @@ de latch (código 0).
     end if;
 ```
 
+Simula y sintetiza:
+
 ```bash
-# Simula y sintetiza
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error
 echo $?
+```
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog comparador4 > build/comparador4.v
 echo synth=$?
 ```

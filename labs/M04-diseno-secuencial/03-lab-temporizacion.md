@@ -18,10 +18,15 @@ debe ser, cómo se detectan sus debilidades y cómo se mejora.
 - Codespace del curso abierto, con la terminal en `/workspaces/vhdl-diseno-digital-101`.
 - Ejercicio: `ejercicios/M04-03-temporizacion/`, con `intermitente.vhd`, `intermitente_tb.vhd` y `placa.yaml`.
 
+Deja la carpeta del ejercicio como en el repositorio:
+
 ```bash
-# Deja la carpeta del ejercicio como en el repositorio
 git checkout -- ejercicios/M04-03-temporizacion
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M04-03-temporizacion
 ```
 
@@ -120,15 +125,29 @@ todos los demás.
 
 ### 3 — Simular
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza, elabora y simula (fichas: ghdl -a, -e, -r)
+```
+
+Analiza `intermitente.vhd` y `intermitente_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build intermitente.vhd intermitente_tb.vhd
+```
+
+Elabora `intermitente_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build intermitente_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build intermitente_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien
-echo $?
+echo $?   # 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -179,10 +198,17 @@ sensibilidad, el `rising_edge` y el `elsif`):
       else
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build intermitente.vhd intermitente_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build intermitente_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build intermitente_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -247,10 +273,17 @@ el `elsif` por una sola:
       if div = CICLOS_MS - 1 then             -- SIN reset del divisor
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build intermitente.vhd intermitente_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build intermitente_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build intermitente_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -323,13 +356,23 @@ Busca `rising_edge` en `intermitente.vhd`.
 ## Investiga
 
 ¿Cuántos flip-flops cuesta medio segundo a 50 MHz? Sintetiza con los generics por defecto y mira el
-ancho de cada [registro](../glosario/04-secuencial.md#registro):
+ancho de cada [registro](../glosario/04-secuencial.md#registro).
+
+Analiza `intermitente.vhd`:
 
 ```bash
-# Analiza y sintetiza con CICLOS_MS = 50 000 y MEDIO_PERIODO_MS = 500 (ficha: ghdl --synth)
 ghdl -a --std=08 --workdir=build intermitente.vhd
+```
+
+Sintetiza `intermitente` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog intermitente > build/intermitente.v
-# Celdas con su ancho en bits
+```
+
+Celdas con su ancho en bits:
+
+```bash
 yosys -q -p "read_verilog build/intermitente.v; proc; opt; clean -purge; tee -o /dev/stdout stat -width" | grep '\$'
 ```
 
@@ -406,13 +449,28 @@ y `ancho`, y el divisor del paso 1, ya escrito (igual que el del LED, con un tic
 ciclo de 10 ns) y **mide** con `now` el ancho y el periodo de un pulso para varias posiciones. Un
 proceso vigilante para la simulación si `pwm` no da pulsos. Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio, entra en la carpeta de la pieza:
+
 ```bash
-# Desde la raíz del repositorio, entra en la carpeta de la pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M04-03-temporizacion
 mkdir -p build
-# Analiza tu fichero y el testbench, elabora y simula
+```
+
+Analiza `servo.vhd` y `servo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
+```
+
+Elabora `servo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb --assert-level=error --wave=build/wave.ghw
 ```
 

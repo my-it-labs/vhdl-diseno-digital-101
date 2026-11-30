@@ -19,10 +19,15 @@ cómo se detectan sus debilidades y cómo se mejora.
 - Ejercicio: `ejercicios/M06-02-medir-tiempos/`, con el diseño `servo.vhd` (correcto), su testbench
   `servo_tb.vhd` y `placa.yaml`.
 
+Desde la raíz del repositorio: deja la carpeta como viene en el curso.
+
 ```bash
-# Desde la raíz del repositorio: deja la carpeta como viene en el curso
 git checkout -- ejercicios/M06-02-medir-tiempos
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M06-02-medir-tiempos
 ```
 
@@ -88,17 +93,29 @@ El testbench prueba seis posiciones: los dos extremos (0 y 8), el centro (4), do
 El servo es un diseño secuencial: el testbench genera su reloj (`clk <= not clk after T_CLK / 2 when not fin;`)
 y al acabar pone `fin <= true` para pararlo.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza el diseño y después el testbench
+```
+
+Analiza el diseño y después el testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
-# Elabora el testbench
+```
+
+Elabora el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien, 1 = algún assert ha fallado
-echo $?
+echo $?   # 0 = todo bien, 1 = algún assert ha fallado
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r)
@@ -186,10 +203,17 @@ por estas:
            2000 + 8 * PASO_US;
 ```
 
+Reanaliza el diseño y el testbench, y simula:
+
 ```bash
-# Reanaliza el diseño y el testbench, y simula
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -271,10 +295,17 @@ En `servo.vhd`, cambia la constante:
   constant PASO_US    : natural := 150;      -- antes: 125
 ```
 
+Reanaliza y simula sin `--assert-level=error` para ver todas las posiciones:
+
 ```bash
-# Reanaliza y simula sin --assert-level=error para ver todas las posiciones
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb
 echo $?
 ```
@@ -386,10 +417,17 @@ ver todas las posiciones, y recupera el diseño (`git checkout -- servo.vhd`) de
   pwm <= '1' when cuenta <= ancho else '0';   -- antes: cuenta < ancho
 ```
 
+Reanaliza y simula todas las posiciones:
+
 ```bash
-# Reanaliza y simula todas las posiciones
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb
 ```
 
@@ -493,9 +531,17 @@ Pega este proceso dentro de la `architecture`, después del proceso `estimulos` 
   end process vigilar_periodo;
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
 ghdl -a --std=08 --workdir=build servo.vhd servo_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build servo_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build servo_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```

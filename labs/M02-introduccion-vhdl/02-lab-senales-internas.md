@@ -117,11 +117,23 @@ end architecture rtl;
 
 ```bash
 mkdir -p build
-# Analiza el diseño y después el testbench
+```
+
+Analiza el diseño y después el testbench:
+
+```bash
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
-# Elabora el testbench
+```
+
+Elabora el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
-# Simula y graba las ondas
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -177,10 +189,21 @@ escribe:
 
 Guarda y vuelve a [analizar, elaborar](../glosario/01-diseno-digital.md#flujo-ghdl) y simular.
 
+Los mismos tres comandos de siempre:
+
 ```bash
-# Los mismos tres comandos de siempre
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error
 echo $?
 ```
@@ -269,10 +292,21 @@ sentencia que escriba `cout`:
 
 Guarda y simula **sin** `--assert-level=error`, para ver todos los casos que fallan y no solo el primero.
 
+Reanaliza `sumador_completo.vhd` y `sumador_completo_tb.vhd`:
+
 ```bash
-# Reanaliza, elabora y simula sin parar en el primer fallo
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb
 echo $?
 ```
@@ -299,11 +333,16 @@ Fíjate también en el final: `8 casos OK` y código `0` **aunque han fallado do
 
 Vuelve al diseño correcto y míralo en la placa.
 
+Recupera el diseño original y vuelve a la raíz:
+
 ```bash
-# Recupera el diseño original y vuelve a la raíz
 git checkout -- sumador_completo.vhd
 cd /workspaces/vhdl-diseno-digital-101
-# Monta el sumador completo en la placa virtual
+```
+
+Monta el sumador completo en la placa virtual:
+
+```bash
 scripts/placa.sh ejercicios/M02-02-senales-internas
 ```
 
@@ -394,9 +433,15 @@ En el paso 8 la doble asignación simulaba (con `'X'`). **Predice** qué pasará
 pides a GHDL que la sintetice: ¿te dará un circuito con dos puertas unidas, o se negará? Vuelve a añadir
 `cout <= a and b;` debajo de `cout <= c1 or c2;` y prueba.
 
+Analiza `sumador_completo.vhd`:
+
 ```bash
-# Analiza el diseño con la doble asignación y sintetízalo
 ghdl -a --std=08 --workdir=build sumador_completo.vhd
+```
+
+Sintetiza `sumador_completo` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog sumador_completo > /dev/null
 echo $?
 ```
@@ -418,13 +463,33 @@ simulación lo dejaba pasar con un `'X'` en dos casos; la síntesis lo para siem
 Quita la segunda asignación a `cout` (o recupera el fichero) y comprueba que el diseño vuelve a
 simular y a sintetizarse.
 
+Recupera el diseño correcto:
+
 ```bash
-# Recupera el diseño correcto
 git checkout -- sumador_completo.vhd
-# Analiza, elabora, simula y sintetiza
+```
+
+Analiza `sumador_completo.vhd` y `sumador_completo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error
+```
+
+Sintetiza `sumador_completo` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog sumador_completo > build/sumador_completo.v
 echo $?
 ```
@@ -471,13 +536,28 @@ unidos por cables internos. Tú declaras esos cables y escribes las puertas.
 la entity completa y la architecture con un hueco en la zona de declaraciones (antes de `begin`) y dos
 huecos para las sentencias. Lo simulas sin tocar nada.
 
+Entra en la carpeta de tu restador completo:
+
 ```bash
-# Entra en la carpeta de tu restador completo
 cd /workspaces/vhdl-diseno-digital-101/construye/M02-02-senales-internas
 mkdir -p build
-# Analiza tu diseño y su testbench, elabora y simula
+```
+
+Analiza `restador_completo.vhd` y `restador_completo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build restador_completo.vhd restador_completo_tb.vhd
+```
+
+Elabora `restador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build restador_completo_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build restador_completo_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -581,10 +661,15 @@ puertas), igual que el sumador. Compara: donde el sumador usa `a and b`, el rest
 **Qué ocurre:** abres las ondas, añades `a`, `b`, `bin`, `d`, `bout` y, desde `dut`, `d1`, `p1` y `p2`
 ([añadir señales](../surfer.md#anadir-senales)). Después arrancas la placa desde la raíz.
 
+Las ondas de tu restador:
+
 ```bash
-# Las ondas de tu restador
 code build/wave.ghw
-# Desde la raíz: tu restador en la placa virtual
+```
+
+Desde la raíz: tu restador en la placa virtual.
+
+```bash
 cd /workspaces/vhdl-diseno-digital-101
 scripts/placa.sh construye/M02-02-senales-internas
 ```
@@ -630,11 +715,27 @@ begin
 end architecture rtl;
 ```
 
+Simula, sintetiza y cuenta celdas:
+
 ```bash
-# Simula, sintetiza y cuenta celdas
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error
+```
+
+Sintetiza `sumador_completo` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog sumador_completo > build/sumador_completo.v
 yosys -q -p 'read_verilog build/sumador_completo.v; proc; opt; clean -purge; tee -o /dev/stdout stat' | grep -A4 'Number of cells'
 ```

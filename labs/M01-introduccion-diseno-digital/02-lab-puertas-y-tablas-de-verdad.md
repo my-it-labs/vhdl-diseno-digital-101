@@ -142,10 +142,15 @@ ghdl -a --std=08 --workdir=build puertas.vhd puertas_tb.vhd
 
 Elabora el testbench y simula con `--assert-level=error` y las ondas.
 
+Elabora a partir del testbench:
+
 ```bash
-# Elabora a partir del testbench
 ghdl -e --std=08 --workdir=build puertas_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build puertas_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -189,10 +194,15 @@ los 30 ns, cuando cambia `b`.
 Ahora mira qué **hardware** sale del VHDL. `ghdl --synth` convierte el diseño (no el testbench) en una
 netlist: una lista de puertas y cables, escrita en Verilog.
 
+Sintetiza la entidad puertas a Verilog:
+
 ```bash
-# Sintetiza la entidad puertas a Verilog
 ghdl --synth --std=08 --workdir=build --out=verilog puertas > build/puertas.v
-# Muestra la netlist
+```
+
+Muestra la netlist:
+
+```bash
 cat build/puertas.v
 ```
 
@@ -249,13 +259,23 @@ Rompe el diseño con un error fácil de cometer: en `puertas.vhd`, línea 21, ni
   y_not <= not b;               -- ROTO a propósito: debería ser not a
 ```
 
-Reanaliza, elabora y simula, primero **sin** `--assert-level=error` para ver todos los casos que fallan:
+Reanaliza, elabora y simula, primero **sin** `--assert-level=error` para ver todos los casos que fallan.
+
+Reanaliza `puertas.vhd` y `puertas_tb.vhd`:
 
 ```bash
-# Reanaliza y elabora con la NOT rota
 ghdl -a --std=08 --workdir=build puertas.vhd puertas_tb.vhd
+```
+
+Elabora `puertas_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puertas_tb
-# Simula sin parar en el primer fallo, para ver todos
+```
+
+Simula sin parar en el primer fallo, para ver todos:
+
+```bash
 ghdl -r --std=08 --workdir=build puertas_tb
 ```
 
@@ -327,10 +347,21 @@ que en otro lenguaje serían implícitos:
   y_and <= (a and b) or a;      -- analiza, pero ¿es una AND?
 ```
 
+Analiza `puertas.vhd` y `puertas_tb.vhd`:
+
 ```bash
-# Analiza, elabora y simula
 ghdl -a --std=08 --workdir=build puertas.vhd puertas_tb.vhd
+```
+
+Elabora `puertas_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puertas_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build puertas_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -405,10 +436,21 @@ Cambia la OR por una XOR (`y_or <= a xor b;`). Antes de simular, mira las dos co
 [tabla de puertas](00-sistemas-digitales.md#puertas-lógicas) y predice: ¿en cuántas filas fallará el
 testbench, y en cuál?
 
+Reanaliza `puertas.vhd` y `puertas_tb.vhd`:
+
 ```bash
-# Reanaliza, elabora y simula sin parar en el primer fallo
 ghdl -a --std=08 --workdir=build puertas.vhd puertas_tb.vhd
+```
+
+Elabora `puertas_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puertas_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build puertas_tb
 ```
 
@@ -443,13 +485,28 @@ casos. Tú decides cómo se escribe cada puerta; el testbench dice si es la corr
 Tiene la entity completa (`a`, `b` y las cuatro salidas), la [architecture](../glosario/02-lenguaje-vhdl.md#architecture) vacía y un hueco por puerta.
 Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio: entra en la carpeta de tu pieza; crea la carpeta de trabajo `build/`.
+
 ```bash
-# Desde la raíz del repositorio: entra en la carpeta de tu pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M01-02-puertas-y-tablas-de-verdad
-# Analiza tu diseño y su testbench, elabora y simula
 mkdir -p build
+```
+
+Analiza `puertas2.vhd` y `puertas2_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build puertas2.vhd puertas2_tb.vhd
+```
+
+Elabora `puertas2_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puertas2_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build puertas2_tb --assert-level=error --wave=build/wave.ghw
 ```
 

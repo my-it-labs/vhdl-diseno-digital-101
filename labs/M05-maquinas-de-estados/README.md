@@ -82,13 +82,28 @@ estado es el diagrama, flecha a flecha, y la salida es de Moore:
 mantiene `boton = 1` durante 4 ciclos, lo suelta, informa de cada ciclo y comprueba que `pulso` ha valido
 1 exactamente un ciclo.
 
+En la carpeta de la demostración:
+
 ```bash
-# En la carpeta de la demostración
 cd ejercicios/M05-00-detector-pulsacion
 mkdir -p build
-# Analiza, elabora y simula (fichas: ../comandos-lab.md#ghdl-a, #ghdl-e, #ghdl-r)
+```
+
+Analiza `detector.vhd` y `detector_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build detector.vhd detector_tb.vhd
+```
+
+Elabora `detector_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build detector_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build detector_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```

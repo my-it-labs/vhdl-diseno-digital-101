@@ -47,15 +47,34 @@ trampas y la placa.
 
 Qué vamos a ver: la puerta AND del lab simulada solo hasta los 25 ns, y la lista de instantes por los que pasa.
 
+Entra en `ejercicios/M01-01-simular-sin-placa` y crea la carpeta de trabajo `build/`:
+
 ```bash
-# En la carpeta del ejercicio: analiza y elabora
 cd ejercicios/M01-01-simular-sin-placa
 mkdir -p build
+```
+
+Analiza `puerta_and.vhd` y `puerta_and_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
-# Simula hasta 25 ns
+```
+
+Simula hasta 25 ns:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --stop-time=25ns
-# Lo mismo, escribiendo cada instante por el que pasa la simulación
+```
+
+Lo mismo, escribiendo cada instante por el que pasa la simulación:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --stop-time=25ns --disp-time
 ```
 
@@ -169,11 +188,22 @@ función simplificada por Karnaugh, cuenta sus celdas y la rompe.
 
 Qué vamos a ver: `not (a and b)` frente a `(not a) or (not b)`, en un fichero de prueba fuera del repositorio.
 
+Crea una carpeta de prueba fuera del repositorio y entra en ella:
+
 ```bash
-# Carpeta de prueba fuera del repositorio
 mkdir -p /tmp/demo && cd /tmp/demo
-# Testbench de una sola ley: recorre a y b y compara las dos expresiones
-cat > demorgan_tb.vhd <<'EOF'
+```
+
+Crea el fichero `demorgan_tb.vhd`; `code` lo abre vacío en el editor:
+
+```bash
+code demorgan_tb.vhd
+```
+
+Pega este testbench y guarda (`Ctrl+S`). Recorre los cuatro valores de `a` y `b` y compara las dos
+expresiones con un `assert`:
+
+```vhdl
 -- De Morgan: not (a and b) = (not a) or (not b), probado en los 4 casos
 library ieee;
 use ieee.std_logic_1164.all;
@@ -199,11 +229,29 @@ begin
     std.env.finish;
   end process;
 end architecture sim;
-EOF
-# Analiza, elabora y simula
+```
+
+Crea la carpeta de trabajo de GHDL:
+
+```bash
 mkdir -p build
+```
+
+Analiza el testbench (sin salida si no hay errores):
+
+```bash
 ghdl -a --std=08 --workdir=build demorgan_tb.vhd
+```
+
+Elabóralo:
+
+```bash
 ghdl -e --std=08 --workdir=build demorgan_tb
+```
+
+Simula y mira el código de salida:
+
+```bash
 ghdl -r --std=08 --workdir=build demorgan_tb --assert-level=error
 echo $?
 ```

@@ -301,13 +301,23 @@ cambia `and` por `or`:
   y <= a or b;                  -- ROTO a propósito: debería ser a and b
 ```
 
-Guarda, reanaliza los dos ficheros, elabora y simula **sin** `--assert-level=error`:
+Guarda, reanaliza los dos ficheros, elabora y simula **sin** `--assert-level=error`.
+
+Reanaliza `puerta_and.vhd` y `puerta_and_tb.vhd`:
 
 ```bash
-# Reanaliza y elabora con el diseño roto
 ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
-# Simula SIN --assert-level=error
+```
+
+Simula SIN `--assert-level=error`:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb
 echo $?
 ```
@@ -365,10 +375,15 @@ git checkout -- puerta_and.vhd
 Otro fallo típico no está en el VHDL, sino en el orden de los comandos. Reanaliza **solo** el diseño
 (como harías tras arreglarlo) e intenta elaborar el testbench.
 
+Reanaliza solo el diseño:
+
 ```bash
-# Reanaliza solo el diseño
 ghdl -a --std=08 --workdir=build puerta_and.vhd
-# Intenta elaborar el testbench
+```
+
+Intenta elaborar el testbench:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
 echo $?
 ```
@@ -389,9 +404,15 @@ haber cambiado de patillas.
 Hay dos arreglos. El directo es reanalizar también el testbench. El otro es dejar el orden a GHDL:
 `ghdl -i` registra los ficheros y `ghdl -m` analiza lo que haga falta, en orden, y elabora.
 
+Arreglo 1: reanaliza `puerta_and_tb.vhd`.
+
 ```bash
-# Arreglo 1: reanaliza también el testbench y elabora
 ghdl -a --std=08 --workdir=build puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
 echo $?
 ```
@@ -402,11 +423,27 @@ echo $?
 0
 ```
 
+Arreglo 2: vuelve a dejarlo obsoleto y que GHDL resuelva las dependencias.
+
 ```bash
-# Arreglo 2: vuelve a dejarlo obsoleto y que GHDL resuelva las dependencias
 ghdl -a --std=08 --workdir=build puerta_and.vhd
+```
+
+Registra los ficheros en `work`:
+
+```bash
 ghdl -i --std=08 --workdir=build *.vhd
+```
+
+Analiza lo que haga falta, en orden, y elabora `puerta_and_tb`:
+
+```bash
 ghdl -m --std=08 --workdir=build puerta_and_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --assert-level=error
 echo $?
 ```
@@ -428,11 +465,16 @@ vuelve a pasar.
 
 La última trampa: en una librería `work` vacía, analizar el testbench **antes** que el diseño.
 
+Empieza con una librería work vacía:
+
 ```bash
-# Empieza con una librería work vacía
 rm -rf build
 mkdir -p build
-# Analiza en el orden equivocado: el testbench primero
+```
+
+Analiza en el orden equivocado: el testbench primero.
+
+```bash
 ghdl -a --std=08 --workdir=build puerta_and_tb.vhd puerta_and.vhd
 echo $?
 ```
@@ -459,10 +501,15 @@ ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
 Ya sabes qué hace cada fase. El curso trae un atajo que encadena `mkdir -p build`, `ghdl -i`, `ghdl -m` y
 `ghdl -r --assert-level=error --wave=build/wave.ghw`. Se lanza desde la raíz del repositorio.
 
+Vuelve a la raíz del repositorio:
+
 ```bash
-# Vuelve a la raíz del repositorio
 cd /workspaces/vhdl-diseno-digital-101
-# Simula la carpeta del ejercicio con el atajo
+```
+
+Simula la carpeta del ejercicio con el atajo:
+
+```bash
 scripts/sim.sh ejercicios/M01-01-simular-sin-placa
 echo $?
 ```
@@ -560,10 +607,21 @@ Cada caso del testbench dura `T = 10 ns`. Cambia la constante en `puerta_and_tb.
 
 Antes de simular, predice: ¿en qué instante saldrá el mensaje «4 casos OK»? ¿Cambia algo en `y` y `z`?
 
+Reanaliza `puerta_and.vhd` y `puerta_and_tb.vhd`:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --assert-level=error --wave=build/wave.ghw
 ```
 
@@ -648,10 +706,21 @@ Cambios en el diseño:
   w <= a nor b;
 ```
 
+Analiza `puerta_and.vhd` y `puerta_and_tb.vhd`:
+
 ```bash
-# Analiza, elabora y simula
 ghdl -a --std=08 --workdir=build puerta_and.vhd puerta_and_tb.vhd
+```
+
+Elabora `puerta_and_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build puerta_and_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build puerta_and_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```

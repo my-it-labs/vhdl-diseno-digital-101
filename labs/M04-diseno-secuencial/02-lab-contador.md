@@ -17,10 +17,15 @@ debilidades y cómo se mejora.
 - Codespace del curso abierto, con la terminal en `/workspaces/vhdl-diseno-digital-101`.
 - Ejercicio: `ejercicios/M04-02-contador/`, con `contador4.vhd`, `contador4_tb.vhd` y `placa.yaml`.
 
+Deja la carpeta del ejercicio como en el repositorio:
+
 ```bash
-# Deja la carpeta del ejercicio como en el repositorio
 git checkout -- ejercicios/M04-02-contador
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M04-02-contador
 ```
 
@@ -94,15 +99,29 @@ entrada.
 
 ### 3 — Simular
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza el diseño y el testbench, elabora y simula (fichas: ghdl -a, -e, -r)
+```
+
+Analiza `contador4.vhd` y `contador4_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build contador4.vhd contador4_tb.vhd
+```
+
+Elabora `contador4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build contador4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build contador4_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien
-echo $?
+echo $?   # 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -179,10 +198,17 @@ declaración, el reset y la salida):
   q <= to_unsigned(cuenta, 4);
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build contador4.vhd contador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build contador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build contador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -218,10 +244,17 @@ Ahora con el tamaño justo. Haz el mismo cambio del paso 6, pero con un rango:
   q <= to_unsigned(cuenta, 4);
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build contador4.vhd contador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build contador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build contador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -256,10 +289,17 @@ los flancos sin reset.
       end if;
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build contador4.vhd contador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build contador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build contador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -329,13 +369,23 @@ Simula la versión con `natural range 0 to 15` sin la vuelta escrita.
 ## Investiga
 
 ¿Cuántos flip-flops cuesta cada forma de escribir el contador? Sintetiza el diseño original y cuenta
-las celdas por ancho:
+las celdas por ancho.
+
+Analiza `contador4.vhd`:
 
 ```bash
-# Analiza y sintetiza el contador (ficha: ghdl --synth)
 ghdl -a --std=08 --workdir=build contador4.vhd
+```
+
+Sintetiza `contador4` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog contador4 > build/contador4.v
-# Celdas del circuito, con su ancho en bits
+```
+
+Celdas del circuito, con su ancho en bits:
+
+```bash
 yosys -q -p "read_verilog build/contador4.v; proc; opt; clean -purge; tee -o /dev/stdout stat -width" | grep '\$'
 ```
 
@@ -389,10 +439,17 @@ escribe a mano. Haz el cambio del paso 7 (declaración, reset y salida) y cambia
       end if;
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
-# Reanaliza, elabora y simula
 ghdl -a --std=08 --workdir=build contador4.vhd contador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build contador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build contador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -434,13 +491,28 @@ Trae la entidad (`clk`, `rst`, `en`, `q`, `fin`), la constante `ULTIMO := 9` y l
 [`contador10_tb.vhd`](../../construye/M04-02-contador/contador10_tb.vhd) comprueba `q` y `fin` en cada
 flanco: una vuelta completa, un reset a mitad y `en = 0` con `q = 9`. Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio, entra en la carpeta de la pieza:
+
 ```bash
-# Desde la raíz del repositorio, entra en la carpeta de la pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M04-02-contador
 mkdir -p build
-# Analiza tu fichero y el testbench, elabora y simula
+```
+
+Analiza `contador10.vhd` y `contador10_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build contador10.vhd contador10_tb.vhd
+```
+
+Elabora `contador10_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build contador10_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build contador10_tb --assert-level=error --wave=build/wave.ghw
 ```
 

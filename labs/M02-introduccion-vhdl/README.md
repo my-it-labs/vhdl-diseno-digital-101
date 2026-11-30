@@ -47,12 +47,17 @@ trabaja por otra puerta: leer, simular y romper.
 
 Qué vamos a ver: el semisumador del lab convertido en circuito por la síntesis.
 
+En la carpeta del ejercicio: analiza solo el diseño.
+
 ```bash
-# En la carpeta del ejercicio: analiza solo el diseño
 cd ejercicios/M02-01-entity-y-architecture
 mkdir -p build
 ghdl -a --std=08 --workdir=build semisumador.vhd
-# Pide el circuito que describe, en Verilog
+```
+
+Pide el circuito que describe, en Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog semisumador
 ```
 
@@ -114,13 +119,28 @@ las líneas.
 
 Qué vamos a ver: el árbol del circuito elaborado del sumador completo, con sus procesos.
 
+En la carpeta del ejercicio del lab 02:
+
 ```bash
-# En la carpeta del ejercicio del lab 02
 cd /workspaces/vhdl-diseno-digital-101/ejercicios/M02-02-senales-internas
 mkdir -p build
+```
+
+Analiza `sumador_completo.vhd` y `sumador_completo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build sumador_completo.vhd sumador_completo_tb.vhd
+```
+
+Elabora `sumador_completo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_completo_tb
-# --disp-tree=proc dibuja la jerarquía con los procesos antes de simular
+```
+
+`--disp-tree=proc` dibuja la jerarquía con los procesos antes de simular:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --disp-tree=proc --assert-level=error
 ```
 

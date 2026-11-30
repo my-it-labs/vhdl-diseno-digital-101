@@ -35,13 +35,28 @@ vectores **con valor numérico** (`unsigned`, `signed`) y las funciones de [conv
 El testbench se analiza, se elabora y se ejecuta con los tres comandos de siempre. No lleva
 `--assert-level=error` porque no tiene `assert`: solo imprime.
 
+Entra en la carpeta y crea la carpeta de trabajo:
+
 ```bash
-# Entra en la carpeta y crea la carpeta de trabajo
 cd ejercicios/M02-03-tipos-de-datos
 mkdir -p build
-# Analiza, elabora y ejecuta el testbench
+```
+
+Analiza `tipos_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build tipos_tb.vhd
+```
+
+Elabora `tipos_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build tipos_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build tipos_tb
 echo $?
 ```

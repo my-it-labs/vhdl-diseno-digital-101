@@ -157,17 +157,29 @@ El proceso `registro` (arriba en el fichero) es el único con reloj: en cada fla
 Analiza el diseño y el testbench (primero el diseño, que el testbench usa), elabora el testbench y
 simúlalo grabando las ondas.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza de abajo arriba: primero el diseño, después el testbench (ficha: ../comandos-lab.md#ghdl-a)
+```
+
+Analiza de abajo arriba: primero el diseño, después el testbench.
+
+```bash
 ghdl -a --std=08 --workdir=build cerradura.vhd cerradura_tb.vhd
-# Elabora el testbench: se le pasa la ENTIDAD (ficha: ../comandos-lab.md#ghdl-e)
+```
+
+Elabora el testbench: se le pasa la ENTIDAD.
+
+```bash
 ghdl -e --std=08 --workdir=build cerradura_tb
-# Simula: para con error si un assert falla y graba las ondas (ficha: ../comandos-lab.md#ghdl-r)
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build cerradura_tb --assert-level=error --wave=build/wave.ghw
-# Código de salida: 0 = todo bien
-echo $?
+echo $?   # Código de salida: 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -236,11 +248,21 @@ En el proceso `siguiente`, la línea `estado_sig <= estado;` parece de adorno: e
     -- estado_sig <= estado;                          -- por defecto: quedarse (evita latches)
 ```
 
+Reanaliza los dos ficheros (si solo analizas el diseño, el testbench queda obsoleto):
+
 ```bash
-# Reanaliza los dos ficheros (si solo analizas el diseño, el testbench queda obsoleto)
 ghdl -a --std=08 --workdir=build cerradura.vhd cerradura_tb.vhd
-# Elabora y simula
+```
+
+Elabora `cerradura_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build cerradura_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build cerradura_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -295,12 +317,23 @@ latch en una FSM casi siempre es un error, y por eso la síntesis no lo acepta s
 Deshaz el cambio y comprueba que todo vuelve a pasar. **El testbench es la especificación**: se arregla
 el diseño, no el test.
 
+Recupera `cerradura.vhd` tal como viene en el curso:
+
 ```bash
-# Recupera cerradura.vhd tal como viene en el curso
 git checkout -- cerradura.vhd
-# Reanaliza, elabora y simula
+```
+
+Reanaliza, elabora y simula:
+
+```bash
 ghdl -a --std=08 --workdir=build cerradura.vhd cerradura_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build cerradura_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build cerradura_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -387,14 +420,29 @@ Comenta `estado_sig <= estado;` y simula.
 
 **¿Qué [codificación](../glosario/05-maquinas-de-estados.md#codificacion-de-estados) ha elegido la síntesis para los estados?** El VHDL dice `ESPERA`, `UNO`, `DOS`,
 `ABIERTO`; los flip-flops guardan bits. Pide el circuito de la cerradura correcta y busca las
-comparaciones con `estado`:
+comparaciones con `estado`.
+
+En `ejercicios/M05-01-cerradura`, con `cerradura.vhd` sin tocar:
 
 ```bash
-# En ejercicios/M05-01-cerradura, con cerradura.vhd sin tocar
 mkdir -p build
+```
+
+En `ejercicios/M05-01-cerradura`, analiza `cerradura.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build cerradura.vhd
+```
+
+Sintetiza `cerradura` a Verilog:
+
+```bash
 ghdl --synth --std=08 --workdir=build --out=verilog cerradura > build/cerradura.v
-# Cada comparación del estado con un valor concreto, con la línea del VHDL de la que sale
+```
+
+Cada comparación del estado con un valor concreto, con la línea del VHDL de la que sale:
+
+```bash
 grep -B1 "estado ==" build/cerradura.v
 ```
 
@@ -440,12 +488,19 @@ el testbench lo decide `CICLOS_PULSO`. **Predice** antes de cambiarlo: con la te
 dos flancos, ¿en qué estado se queda la cerradura? (Mira el diagrama: estando en `UNO`, ¿a dónde lleva
 un 1?)
 
-En `cerradura_tb.vhd`, cambia `CICLOS_PULSO : positive := 1;` por `2` y simula:
+En `cerradura_tb.vhd`, cambia `CICLOS_PULSO : positive := 1;` por `2` y simula.
+
+Reanaliza el testbench cambiado, elabora y simula:
 
 ```bash
-# Reanaliza el testbench cambiado, elabora y simula
 ghdl -a --std=08 --workdir=build cerradura.vhd cerradura_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build cerradura_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build cerradura_tb --assert-level=error --wave=build/wave.ghw
 ```
 
@@ -494,13 +549,28 @@ Tiene la `entity` completa, con los generics `T_VERDE`, `T_AMBAR`, `T_ROJO` y la
 [`semaforo_tb.vhd`](../../construye/M05-01-cerradura/semaforo_tb.vhd): el procedimiento `fase` cuenta los
 ciclos que las luces se quedan en una combinación y lo compara con lo esperado. Simulas sin tocar nada.
 
+Desde la raíz del repositorio:
+
 ```bash
-# Desde la raíz del repositorio
 cd construye/M05-01-cerradura
 mkdir -p build
-# Analiza tu semáforo y su testbench, elabora y simula
+```
+
+Analiza `semaforo.vhd` y `semaforo_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build semaforo.vhd semaforo_tb.vhd
+```
+
+Elabora `semaforo_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build semaforo_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build semaforo_tb --assert-level=error --wave=build/wave.ghw
 ```
 

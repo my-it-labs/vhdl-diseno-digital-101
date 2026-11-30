@@ -21,10 +21,15 @@ detectan sus debilidades y cómo se mejoran.
   y `placa.yaml`. El diseño está bien y su testbench pasa.
 - Si has tocado los ficheros en otro momento, vuelve al estado de partida.
 
+Desde la raíz del repositorio: deja la carpeta como viene en el curso.
+
 ```bash
-# Desde la raíz del repositorio: deja la carpeta como viene en el curso
 git checkout -- ejercicios/M06-01-casos-dirigidos-y-exhaustivos
-# Entra en la carpeta del ejercicio
+```
+
+Entra en la carpeta del ejercicio:
+
+```bash
 cd ejercicios/M06-01-casos-dirigidos-y-exhaustivos
 ```
 
@@ -86,17 +91,29 @@ coincide, el mensaje dice **qué se esperaba y qué da el circuito**:
 Analizas los ficheros de abajo arriba (el semisumador antes del sumador completo que lo usa, y el testbench
 al final), elaboras el testbench y lo simulas.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza de abajo arriba: primero lo que otros usan, al final el testbench
+```
+
+Analiza de abajo arriba: primero lo que otros usan, al final el testbench.
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
-# Elabora el testbench (la entidad, no el fichero)
+```
+
+Elabora el testbench (la entidad, no el fichero):
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien, 1 = algún assert ha fallado
-echo $?
+echo $?   # 0 = todo bien, 1 = algún assert ha fallado
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a) · [`ghdl -e`](../comandos-lab.md#ghdl-e) · [`ghdl -r`](../comandos-lab.md#ghdl-r)
@@ -198,13 +215,21 @@ por estas:
 ```
 
 Guarda y vuelve a analizar y simular. Como has cambiado el diseño, se analiza todo otra vez (el testbench
-también, o quedaría [obsoleto](../glosario/01-diseno-digital.md#unidad-obsoleta)):
+también, o quedaría [obsoleto](../glosario/01-diseno-digital.md#unidad-obsoleta)).
+
+Reanaliza todo, de abajo arriba:
 
 ```bash
-# Reanaliza todo, de abajo arriba
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
-# Simula con --assert-level=error: para en el primer fallo
+```
+
+Simula con `--assert-level=error`: para en el primer fallo.
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -294,10 +319,17 @@ acarreo de `and` a `or`:
   cout <= a or b;      -- antes: a and b
 ```
 
+Reanaliza todo y simula:
+
 ```bash
-# Reanaliza todo y simula
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -381,10 +413,17 @@ y `c2` los dos `'1'` a la vez? (`c1 = a and b`; `c2 = (a xor b) and cin`.) Despu
   acarreo_salida: cout <= c1 xor c2;   -- antes: c1 or c2
 ```
 
+Reanaliza todo y simula:
+
 ```bash
-# Reanaliza todo y simula
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -419,10 +458,17 @@ de la fase 1, debajo de `7 + 0 + 1`:
     probar("001", "111", '0',  '1', "000");  --  1 + 7 + 0 =  8   (1) 000
 ```
 
+Reanaliza todo y simula:
+
 ```bash
-# Reanaliza todo y simula
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -470,13 +516,28 @@ contador `casos`, las [variables](../glosario/03-combinacional.md#variable) del 
 `a` y `b`, espera, compara las tres salidas y suma 1 a `casos`. Debajo, los huecos de los pasos 2 y 3 y la
 comprobación de cobertura. Lo simulas sin tocar nada.
 
+Desde la raíz del repositorio, entra en la carpeta de la pieza:
+
 ```bash
-# Desde la raíz del repositorio, entra en la carpeta de la pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M06-01-casos-dirigidos-y-exhaustivos
 mkdir -p build
-# El diseño primero, tu testbench después
+```
+
+El diseño primero, tu testbench después:
+
+```bash
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+Elabora `comparador4_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```
@@ -618,9 +679,17 @@ explicar por qué ese caso concreto.
   menor <= '1' when signed(a) < signed(b) else '0';
 ```
 
+Reanaliza, elabora y simula:
+
 ```bash
 ghdl -a --std=08 --workdir=build comparador4.vhd comparador4_tb.vhd
+```
+
+```bash
 ghdl -e --std=08 --workdir=build comparador4_tb
+```
+
+```bash
 ghdl -r --std=08 --workdir=build comparador4_tb --assert-level=error --wave=build/wave.ghw
 echo $?
 ```

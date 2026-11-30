@@ -113,17 +113,29 @@ El semisumador no instancia nada; el sumador completo instancia dos semisumadore
 Analizas los ficheros **de abajo arriba**: primero el que no depende de nadie, al final el testbench.
 Cada `entity work.X` busca `X` en la librería `work`, y solo está ahí si se analizó antes.
 
+GHDL no crea la carpeta de trabajo:
+
 ```bash
-# GHDL no crea la carpeta de trabajo
 mkdir -p build
-# Analiza de abajo arriba: semisumador -> sumador_completo -> sumador_tresbits -> testbench
+```
+
+Analiza de abajo arriba: semisumador -> sumador_completo -> sumador_tresbits -> testbench.
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
-# Elabora el testbench (se le pasa la entidad, no el fichero)
+```
+
+Elabora el testbench (se le pasa la entidad, no el fichero):
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
-# Simula: para con error si un assert falla y graba las ondas
+```
+
+Simula: para con error si un assert falla y graba las ondas.
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
-# 0 = todo bien
-echo $?
+echo $?   # 0 = todo bien
 ```
 
 Fichas: [`ghdl -a`](../comandos-lab.md#ghdl-a), [`ghdl -e`](../comandos-lab.md#ghdl-e), [`ghdl -r`](../comandos-lab.md#ghdl-r).
@@ -146,10 +158,15 @@ diseño cumple la especificación.
 Es la trampa más habitual en cuanto un diseño tiene más de un fichero: analizar «el de arriba» primero.
 Borra la librería y analiza en el orden contrario.
 
+Empieza con la librería vacía:
+
 ```bash
-# Empieza con la librería vacía
 rm -rf build && mkdir -p build
-# Orden equivocado: primero el que instancia, después lo instanciado
+```
+
+Orden equivocado: primero el que instancia, después lo instanciado.
+
+```bash
 ghdl -a --std=08 --workdir=build sumador_tresbits.vhd sumador_completo.vhd semisumador.vhd
 echo $?
 ```
@@ -179,15 +196,28 @@ es un catálogo de lo **ya analizado**. Por eso la [cabecera](../glosario/07-bue
 Con tres ficheros el orden se recuerda; con treinta, no. `ghdl -i` registra todos los ficheros sin
 analizarlos y `ghdl -m` mira qué necesita el testbench y lo analiza en el orden correcto.
 
+Empieza con la librería vacía:
+
 ```bash
-# Empieza con la librería vacía
 rm -rf build && mkdir -p build
-# Registra todos los .vhd de la carpeta, en cualquier orden (no analiza)
+```
+
+Registra todos los .vhd de la carpeta, en cualquier orden (no analiza):
+
+```bash
 ghdl -i --std=08 --workdir=build *.vhd
-# Analiza lo que necesita sumador_tresbits_tb, en orden, y lo elabora
+```
+
+Analiza lo que necesita sumador_tresbits_tb, en orden, y lo elabora:
+
+```bash
 ghdl -m --std=08 --workdir=build sumador_tresbits_tb
 echo $?
-# Simula igual que antes
+```
+
+Simula igual que antes:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --wave=build/wave.ghw
 ```
 
@@ -261,12 +291,28 @@ valor deja de ser el que esperas.
 
 Cada pieza trae su testbench. Si el sumador de 3 bits fallara, lo primero es saber **qué nivel** falla.
 
+El testbench de cada pieza, con la misma librería (ya están registradas con -i):
+
 ```bash
-# El testbench de cada pieza, con la misma librería (ya están registradas con -i)
 ghdl -m --std=08 --workdir=build semisumador_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build semisumador_tb --assert-level=error
 echo $?
+```
+
+Analiza lo que haga falta, en orden, y elabora `sumador_completo_tb`:
+
+```bash
 ghdl -m --std=08 --workdir=build sumador_completo_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_completo_tb --assert-level=error
 echo $?
 ```
@@ -289,10 +335,15 @@ casos) y la prueba viaja con ella.
 
 Sintetiza el diseño de más arriba y dibújalo con Yosys.
 
+Netlist en Verilog del sumador de 3 bits (el diseño ya está analizado):
+
 ```bash
-# Netlist en Verilog del sumador de 3 bits (el diseño ya está analizado)
 ghdl --synth --std=08 --workdir=build --out=verilog sumador_tresbits > build/sumador_tresbits.v
-# Esquema de la entidad de arriba: deja build/sumador_tresbits.svg
+```
+
+Esquema de la entidad de arriba: deja `build/sumador_tresbits.svg`.
+
+```bash
 yosys -q -p "read_verilog build/sumador_tresbits.v; proc; opt; clean -purge; show -format svg -prefix build/sumador_tresbits sumador_tresbits"
 ```
 
@@ -359,12 +410,17 @@ jerarquía es para las personas (leer, probar, reutilizar); al chip le da igual.
 
 ### 11 — Míralo en la placa
 
-Pasa el testbench → míralo en la placa. Desde la raíz del repositorio:
+Pasa el testbench → míralo en la placa. Desde la raíz del repositorio.
+
+Vuelve a la raíz del repositorio:
 
 ```bash
-# Vuelve a la raíz del repositorio
 cd /workspaces/vhdl-diseno-digital-101
-# Monta sumador_tresbits en la placa virtual (puerto 8080)
+```
+
+Monta sumador_tresbits en la placa virtual (puerto 8080):
+
+```bash
 scripts/placa.sh ejercicios/M07-01-modularidad-y-reutilizacion
 ```
 
@@ -493,16 +549,30 @@ trae copias de `semisumador.vhd` y `sumador_completo.vhd` (las piezas que reutil
 La entidad ya está completa: `generic (N : positive := 4)` y los puertos con `N-1 downto 0`. La
 arquitectura tiene los huecos de los pasos 2 a 5. La simulas sin tocar nada.
 
+Desde la raíz del repositorio, entra en la carpeta de tu pieza:
+
 ```bash
-# Desde la raíz del repositorio, entra en la carpeta de tu pieza
 cd /workspaces/vhdl-diseno-digital-101/construye/M07-01-modularidad-y-reutilizacion
 mkdir -p build
-# De abajo arriba: las piezas que reutilizas, tu sumador y el testbench
+```
+
+De abajo arriba: las piezas que reutilizas, tu sumador y el testbench.
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_n.vhd sumador_n_tb.vhd
+```
+
+Elabora `sumador_n_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_n_tb
+```
+
+Simula y graba las ondas:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_n_tb --assert-level=error --wave=build/wave.ghw
-# 1 = algún caso falla
-echo $?
+echo $?   # 1 = algún caso falla
 ```
 
 **Resultado esperado:**
@@ -685,11 +755,27 @@ begin
 end architecture estructural;
 ```
 
+De abajo arriba, con sumador_n antes de sumador_tresbits:
+
 ```bash
-# De abajo arriba, con sumador_n antes de sumador_tresbits
 rm -rf build && mkdir -p build
+```
+
+Analiza `semisumador.vhd`, `sumador_completo.vhd`, `sumador_n.vhd`, `sumador_tresbits.vhd` y `sumador_tresbits_tb.vhd`:
+
+```bash
 ghdl -a --std=08 --workdir=build semisumador.vhd sumador_completo.vhd sumador_n.vhd sumador_tresbits.vhd sumador_tresbits_tb.vhd
+```
+
+Elabora `sumador_tresbits_tb`:
+
+```bash
 ghdl -e --std=08 --workdir=build sumador_tresbits_tb
+```
+
+Simula:
+
+```bash
 ghdl -r --std=08 --workdir=build sumador_tresbits_tb --assert-level=error --disp-tree=inst
 ```
 
